@@ -5,6 +5,7 @@ Design work for the TapReview Shopify store (https://nis1yv-dw.myshopify.com), m
 
 | Path | What it is |
 |---|---|
+| `demo/` | Clickable demo of the full redesigned store: homepage, shop page, product pages with the review-link form, working cart, video. Open `demo/index.html`. |
 | `redesign/index.html` | Redesigned homepage. Open it in a browser. It uses the store's real product photos and copy. |
 | `design-system/tapreview/MASTER.md` | The design system: audit of the current site, colors, fonts, spacing, components, checklist. |
 | `.claude/skills/ui-ux-pro-max/` | The UI UX Pro Max skill, so Claude Code can use it in this repo. |

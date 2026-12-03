@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TapReview redesign demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident shop talk for busy owners; no hype.
+   IDEA: the counter stand itself — white acrylic, one blue band, a single tap.
+   PICTURE: real café photo of a customer tapping the stand, large, under the headline.
+   COLOUR and TYPE: TapReview blue #1A56DB fields, white, ink; Plus Jakarta Sans 800/600/400.
+   LAYOUT: full-width blue hero into white bands; products in a 3-up grid; one cart drawer. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#FFFFFF,#0D1117);--alt:light-dark(#F4F6FA,#151B24);--card:light-dark(#FFFFFF,#18202B);
+  --ink:light-dark(#0E1726,#EEF2F8);--soft:light-dark(#4A5568,#A9B4C4);--line:light-dark(#E3E8EF,#273140);
+  --blue:#1A56DB;--blue-d:#1446B8;--blue-ink:light-dark(#1A56DB,#7FA6FF);--photo:#F2F2F2;
+  --ok:light-dark(#0B7A4B,#4CC38A);--err:light-dark(#C0262D,#FF7B80);--r:16px;
+  --sh:0 1px 2px rgb(14 23 38/.06),0 10px 30px rgb(14 23 38/.08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,44px);font-weight:800}
+h3{font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,8vw,104px) 0}
+.alt{background:var(--alt)}
+.sub{color:var(--soft);font-size:18px;max-width:58ch;margin-top:14px}
+.head{max-width:720px;margin-bottom:clamp(32px,4vw,48px)}
+.center{text-align:center;margin-left:auto;margin-right:auto}.center .sub{margin-left:auto;margin-right:auto}
+:focus-visible{outline:3px solid var(--blue-ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px}.skip:focus{left:8px}
+svg.i{width:20px;height:20px;flex:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid transparent;font-family:inherit;font-weight:700;font-size:16px;line-height:1;text-decoration:none;cursor:pointer;transition:background-color .18s,border-color .18s,transform .18s}
+.btn:active{transform:scale(.98)}
+.b-blue{background:var(--blue);color:#fff}.b-blue:hover{background:var(--blue-d)}
+.b-ink{background:var(--ink);color:var(--bg)}.b-ink:hover{opacity:.88}
+.b-white{background:#fff;color:#0E1726}.b-white:hover{background:#E8EEFC}
+.b-line{background:transparent;color:inherit;border-color:currentColor}
+.b-line:hover{background:rgb(127 127 127/.12)}
+.wide{width:100%}
+
+/* header */
+.top{background:#0E1726;color:#DDE5F2;font-size:14px;text-align:center;padding:9px 16px}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center}
+.mark svg{width:18px;height:18px}
+nav.main{display:flex;gap:26px}
+nav.main a{text-decoration:none;font-weight:600;font-size:15px;color:var(--soft)}
+nav.main a:hover,nav.main a[aria-current]{color:var(--ink)}
+.ib{position:relative;width:44px;height:44px;border-radius:12px;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
+.ib:hover{background:var(--alt)}
+.count{position:absolute;top:3px;right:1px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.count[hidden]{display:none}
+.menu-b{display:none}
+@media(max-width:860px){nav.main{display:none}.menu-b{display:grid}}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;padding:clamp(48px,7vw,88px) 0 0;overflow:hidden}
+.hero h1{font-size:clamp(38px,6.4vw,68px);font-weight:800;max-width:15ch}
+.hero .sub{color:#DCE6FF;font-size:clamp(17px,2vw,20px)}
+.hero-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none;padding:0;margin:22px 0 0;font-weight:600;font-size:15px;color:#E8EEFF}
+.ticks li{display:flex;gap:7px;align-items:center}
+.ticks svg{width:18px;height:18px}
+.shot{margin-top:clamp(36px,5vw,56px);border-radius:24px 24px 0 0;overflow:hidden;aspect-ratio:16/8;background:#1446B8}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+@media(min-width:861px){.hero .wrap{text-align:center}.hero h1,.hero .sub{margin-left:auto;margin-right:auto}.hero .hero-row,.hero .ticks{justify-content:center}}
+@media(max-width:600px){.shot{aspect-ratio:4/3;border-radius:18px 18px 0 0}}
+
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:26px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.fact{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--soft);line-height:1.4}
+.fact b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.fact svg{width:26px;height:26px;color:var(--blue-ink);flex:none}
+@media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.stat{border-top:3px solid var(--ink);padding-top:20px}
+.num{font-size:clamp(44px,5vw,60px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.stat p{color:var(--soft);margin-top:12px}
+.src{display:block;font-size:13px;color:var(--soft);margin-top:10px}
+@media(max-width:760px){.stats{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.step img{aspect-ratio:4/3;width:100%;object-fit:cover}
+.step div{padding:22px 22px 26px}
+.step p{color:var(--soft);margin-top:8px}
+.play{margin-top:28px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* products */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:var(--sh);transform:translateY(-3px)}
+.pic{background:var(--photo);aspect-ratio:1/1}
+.pic img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:14px;left:14px;background:#0E1726;color:#fff;font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px}
+.cb{display:flex;flex-direction:column;gap:6px;padding:20px 22px 22px;flex:1}
+.cb h3 a{text-decoration:none}.cb h3 a::after{content:"";position:absolute;inset:0}
+.cb .best{color:var(--soft);font-size:15px}
+.cf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px}
+.price{font-size:23px;font-weight:800;white-space:nowrap}
+.cf .btn{position:relative;z-index:1;min-height:44px;padding:10px 20px;font-size:15px}
+.more{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
+.more b{margin-right:6px}
+.pill{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 16px 6px 6px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-weight:600;font-size:15px;background:var(--card)}
+.pill:hover{border-color:var(--ink)}
+.th{width:40px;height:40px;border-radius:99px;background:var(--photo);overflow:hidden;flex:none}.th img{width:100%;height:100%;object-fit:cover;transform:scale(1.7)}
+.pill span{color:var(--soft);font-weight:500;white-space:nowrap}
+
+/* businesses */
+.biz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.tile .ic{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue-ink);display:grid;place-items:center;margin-bottom:16px}
+.tile p{color:var(--soft);margin-top:8px;font-size:15px}
+@media(max-width:960px){.biz{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.biz{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 16px;font-weight:600;font-size:15px}
+
+/* compare */
+.tw{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:18px 20px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{font-size:17px}
+tbody th{width:170px;color:var(--soft);font-weight:600}
+tr:last-child>*{border-bottom:0}
+td .price{font-size:20px}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding:14px 18px;border-bottom:1px solid var(--line)}.stack tbody th{display:block;border:0;padding:0 0 6px;width:auto;color:var(--ink);font-weight:800}.stack td{display:flow-root;border:0;padding:4px 0 4px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;font-weight:700;color:var(--ink)}}
+
+/* honest + faq */
+.honest{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:center;padding:16px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.checks svg{color:var(--ok)}
+@media(max-width:860px){.honest{grid-template-columns:1fr}}
+.faq{max-width:800px;margin:0 auto;display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:16px 20px;font-weight:700;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .2s}details[open] summary svg{transform:rotate(45deg)}
+details p,details ul{padding:0 20px 20px;margin:0;color:var(--soft)}
+details ul{padding-left:40px}
+
+.cta{background:var(--blue);color:#fff;text-align:center}
+.cta .sub{color:#DCE6FF}.cta .hero-row{justify-content:center}
+
+footer{padding:56px 0 40px;font-size:15px;color:var(--soft);border-top:1px solid var(--line)}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+footer h4{margin:0 0 10px;color:var(--ink);font-size:15px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li a{display:inline-block;padding:5px 0;text-decoration:none}
+footer li a:hover{color:var(--ink)}
+.legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
+
+/* product page */
+.crumb{display:flex;gap:8px;font-size:14px;color:var(--soft);padding:22px 0}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--ink)}
+.pp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);padding-bottom:72px}
+@media(max-width:860px){.pp{grid-template-columns:1fr}}
+.gal-main{border-radius:20px;overflow:hidden;background:var(--photo);aspect-ratio:1/1}
+.gal-main img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;scroll-snap-type:x mandatory}
+.thumbs button{flex:none;width:84px;height:84px;padding:0;border-radius:12px;overflow:hidden;border:2px solid transparent;background:var(--photo);cursor:pointer;scroll-snap-align:start}
+.thumbs button[aria-pressed=true]{border-color:var(--blue-ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.pi h1{font-size:clamp(30px,4vw,42px);font-weight:800}
+.pi .lede{color:var(--soft);font-size:17px;margin-top:14px}
+.pr{display:flex;align-items:baseline;gap:12px;margin-top:18px}
+.pr .price{font-size:30px}
+.pr small{color:var(--ok);font-weight:700;font-size:14px}
+form.buy{margin-top:26px;display:grid;gap:18px;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--alt)}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.hint{display:block;font-weight:500;color:var(--soft);font-size:14px;margin-top:6px}
+input[type=text],input[type=url]{width:100%;min-height:50px;padding:12px 14px;font-family:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px}
+input:focus{outline:none;border-color:var(--blue-ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+input[aria-invalid=true]{border-color:var(--err)}
+.err{color:var(--err);font-size:14px;font-weight:600;margin-top:6px;display:none}
+.err.on{display:block}
+.qtyrow{display:flex;gap:12px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:99px;background:var(--card)}
+.qty button{width:44px;height:48px;border:0;background:none;color:inherit;font-size:20px;cursor:pointer;border-radius:99px}
+.qty output{min-width:28px;text-align:center;font-weight:700}
+.qtyrow .btn{flex:1;white-space:nowrap;padding:12px 18px}@media(max-width:420px){.ptw{display:none}}
+.ship{display:flex;gap:10px;align-items:flex-start;color:var(--soft);font-size:15px;margin-top:16px}
+.ship svg{color:var(--blue-ink);margin-top:2px}
+.inc{margin-top:28px}
+.inc h3{font-size:17px;margin-bottom:10px}
+.inc ul{margin:0;padding-left:20px;color:var(--soft)}
+.pi details{margin-top:10px}
+
+/* drawer + dialogs */
+.scrim{position:fixed;inset:0;background:rgb(5 10 20/.5);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:70;background:var(--bg);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.7,.2,1);box-shadow:-10px 0 40px rgb(0 0 0/.15)}
+.drawer.left{left:0;right:auto;transform:translateX(-100%)}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 14px 22px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:20px;letter-spacing:-.01em}
+.db{flex:1;overflow-y:auto;padding:18px 22px}
+.df{padding:18px 22px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:12px}
+.line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.line img{width:72px;height:72px;border-radius:10px;background:var(--photo);object-fit:cover}
+.line b{display:block;font-size:15px;line-height:1.3}
+.line small{display:block;color:var(--soft);font-size:13px;overflow-wrap:anywhere;margin-top:2px}
+.line .qty{margin-top:8px;width:max-content}.line .qty button{width:36px;height:36px}
+.rm{background:none;border:0;color:var(--soft);font-family:inherit;font-weight:600;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 0;margin-top:4px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px}
+.note{font-size:14px;color:var(--soft)}
+.empty{text-align:center;padding:40px 10px;color:var(--soft)}
+.empty svg{width:40px;height:40px;margin:0 auto 12px;color:var(--line)}
+.mnav a{display:flex;align-items:center;min-height:52px;font-weight:700;font-size:18px;text-decoration:none;border-bottom:1px solid var(--line)}
+dialog{border:0;padding:0;border-radius:18px;background:var(--bg);color:var(--ink);width:min(960px,94vw);box-shadow:0 30px 80px rgb(0 0 0/.4)}
+dialog::backdrop{background:rgb(5 10 20/.7)}
+dialog video{width:100%;aspect-ratio:16/9;background:#000}
+.vcap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;font-size:14px;color:var(--soft)}
+#co{width:min(460px,92vw)}.msg{padding:28px}
+.msg h2{font-size:24px;margin-bottom:10px}.msg p{color:var(--soft);margin-bottom:20px}
+.demo-note{font-size:13px;color:var(--soft);text-align:center;padding:10px 16px;background:var(--alt)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8.3a6 6 0 0 1 0 7.4M10 6a10 10 0 0 1 0 12M14 4a14 14 0 0 1 0 16"/></symbol>
+<symbol id="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="ic-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></symbol>
+<symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></symbol>
+<symbol id="tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+<symbol id="truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+<symbol id="batt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M2 2l20 20"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+</defs></svg>
+
+<div class="top">Programmed with your Google review link before it ships. Ready to use out of the box.</div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="TapReview home"><span class="mark"><svg><use href="#nfc"/></svg></span>TapReview</a>
+    <nav class="main" aria-label="Main"><a href="#shop">Shop</a><a href="#how">How it works</a><a href="#business">For businesses</a><a href="#faq">FAQ</a></nav>
+    <button class="ib" id="cartBtn" aria-label="Open cart"><svg class="i"><use href="#ic-cart"/></svg><span class="count" id="count" hidden>0</span></button>
+    <button class="ib menu-b" id="menuBtn" aria-label="Open menu"><svg class="i"><use href="#ic-menu"/></svg></button>
+  </div>
+</header>
+
+<main id="content">
+<div id="v-home">
+  <section class="hero">
+    <div class="wrap">
+      <h1>One tap from happy customer to Google review.</h1>
+      <p class="sub">Your customers mean to leave a review, then forget. TapReview sits on your counter, so one tap opens your Google review page before they walk out.</p>
+      <div class="hero-row">
+        <a class="btn b-white" href="#shop">Shop TapReview</a>
+        <button class="btn b-line" data-video><svg class="i"><use href="#play"/></svg>Watch it work (0:33)</button>
+      </div>
+      <ul class="ticks">
+        <li><svg><use href="#ck"/></svg>No app to download</li><li><svg><use href="#ck"/></svg>No subscription</li><li><svg><use href="#ck"/></svg>iPhone and Android</li>
+      </ul>
+      <div class="shot"><img src="img/tr-how-step2.webp" alt="A customer taps their phone on a TapReview counter stand at a café counter" width="1280" height="720" fetchpriority="high"></div>
+    </div>
+  </section>
+
+  <div class="wrap facts" aria-label="Key facts">
+    <div class="fact"><svg><use href="#tag"/></svg><div><b>From $32.99</b>Pay once, nothing to renew</div></div>
+    <div class="fact"><svg><use href="#bolt"/></svg><div><b>Programmed for you</b>Works the day it arrives</div></div>
+    <div class="fact"><svg><use href="#phone"/></svg><div><b>Tap or scan</b>NFC, with a QR code as backup</div></div>
+    <div class="fact"><svg><use href="#truck"/></svg><div><b>Free US shipping</b>5 to 10 business days</div></div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><h2>New customers judge you by your review count.</h2><p class="sub">Your regulars know you're good. Someone choosing between you and the place down the street only sees how many reviews you have, and how recent they are.</p></div>
+      <div class="stats">
+        <div class="stat"><div class="num">47%</div><p>of consumers won't use a business with fewer than 20 reviews.</p><span class="src">BrightLocal, 2026</span></div>
+        <div class="stat"><div class="num">74%</div><p>focus on reviews written in the last three months, so a profile has to keep moving.</p><span class="src">BrightLocal, 2026</span></div>
+        <div class="stat"><div class="num">47%</div><p>of small businesses have fewer than 20 Google reviews: right where customers stop considering them.</p><span class="src">BrightLocal, 2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="how">
+    <div class="wrap">
+      <div class="head"><h2>How it works</h2><p class="sub">Three steps, and none of them are work.</p></div>
+      <div class="steps">
+        <article class="step"><img src="img/tr-how-step1.webp" alt="TapReview counter stand and table plate in a café" loading="lazy" width="1280" height="720"><div><h3>Place it</h3><p>On the counter, a table or by the register, wherever customers finish happy.</p></div></article>
+        <article class="step"><img src="img/tr-how-step2.webp" alt="A customer tapping a phone on the stand" loading="lazy" width="1280" height="720"><div><h3>They tap</h3><p>The same motion as paying with their phone. No app and no searching for your business.</p></div></article>
+        <article class="step"><img src="img/tr-how-step3.webp" alt="A Google review page open on a customer's phone" loading="lazy" width="1280" height="853"><div><h3>They review</h3><p>Your Google review page opens. They pick the stars, write a line, and they're done.</p></div></article>
+      </div>
+      <button class="btn b-line play" data-video><svg class="i"><use href="#play"/></svg>Watch the 33-second demo</button>
+    </div>
+  </section>
+
+  <section class="band" id="products">
+    <div class="wrap">
+      <div class="head"><h2>Pick where your reviews happen.</h2><p class="sub">All three are programmed with your review link before they ship. The only difference is where they live.</p></div>
+      <div class="grid" id="homeGrid"></div>
+      <div class="more"><b>Need more than one?</b><span id="bundlePills" style="display:contents"></span></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="business">
+    <div class="wrap">
+      <div class="head center"><h2>Made for businesses with a counter or a table.</h2></div>
+      <div class="chips"><span class="chip">Cafés</span><span class="chip">Restaurants</span><span class="chip">Retail stores</span><span class="chip">Salons and barbers</span><span class="chip">Hotels</span><span class="chip">Clinics</span><span class="chip">Gyms</span></div>
+      <div class="biz">
+        <div class="tile"><div class="ic"><svg class="i"><use href="#bolt"/></svg></div><h3>No setup</h3><p>Paste your review link when you order. We program it and test it before it ships.</p></div>
+        <div class="tile"><div class="ic"><svg class="i"><use href="#phone"/></svg></div><h3>Works with their phone</h3><p>Any NFC iPhone or Android. Older phones can scan the QR code instead.</p></div>
+        <div class="tile"><div class="ic"><svg class="i"><use href="#batt"/></svg></div><h3>No battery, no Wi-Fi</h3><p>The NTAG215 chip is passive. Nothing to charge, nothing to connect.</p></div>
+        <div class="tile"><div class="ic"><svg class="i"><use href="#tag"/></svg></div><h3>Pay once</h3><p>No subscription and no monthly fees. Ever.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><h2>Which one is right for you?</h2></div>
+      <div class="tw"><table class="stack">
+        <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Tap Card</th><th scope="col">Counter Stand</th><th scope="col">Table Plate</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Form</th><td>Slim, pocket-size card</td><td>Upright acrylic stand</td><td>Flat, adhesive-backed plate</td></tr>
+          <tr><th scope="row">Best spot</th><td>Handed over, or kept at the register</td><td>At checkout, where people pay</td><td>On tables, where guests sit</td></tr>
+          <tr><th scope="row">Price</th><td><span class="price">$32.99</span></td><td><span class="price">$42.99</span></td><td><span class="price">$37.99</span></td></tr>
+          <tr><th scope="row"><span class="sr">Link</span></th><td><a href="#tap-card">See the Tap Card</a></td><td><a href="#counter-stand">See the Counter Stand</a></td><td><a href="#table-plate">See the Table Plate</a></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap honest">
+      <div><h2>We're a new store, and we won't fake reviews.</h2><p class="sub">Every review on this site comes from a verified buyer, collected by Judge.me after a real order. We can't write, buy or edit them. Be one of the first businesses to try TapReview.</p></div>
+      <ul class="checks"><li><svg class="i"><use href="#shield"/></svg>Verified-buyer reviews only</li><li><svg class="i"><use href="#ck"/></svg>Every product tested before it ships</li><li><svg class="i"><use href="#ck"/></svg>Email support from a real person</li></ul>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap">
+      <div class="head center"><h2>Common questions</h2></div>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+
+  <section class="band cta">
+    <div class="wrap"><h2>Make your next happy customer count.</h2><p class="sub">One-time purchase. Free US shipping. Programmed before it ships.</p><div class="hero-row"><a class="btn b-white" href="#shop">Shop TapReview</a></div></div>
+  </section>
+</div>
+
+<div id="v-shop" hidden>
+  <div class="wrap band" style="padding-top:40px">
+    <div class="head"><h2>Shop TapReview</h2><p class="sub">Every product is programmed with your Google review link before it ships.</p></div>
+    <div class="chips" role="group" aria-label="Filter" style="justify-content:flex-start;margin-bottom:24px" id="filters"></div>
+    <div class="grid" id="shopGrid"></div>
+  </div>
+</div>
+
+<div id="v-product" hidden></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><a class="logo" href="#home"><span class="mark"><svg><use href="#nfc"/></svg></span>TapReview</a><p style="margin-top:12px;max-width:36ch">NFC review cards and stands that help small businesses collect Google reviews.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#tap-card">Tap Card</a></li><li><a href="#counter-stand">Counter Stand</a></li><li><a href="#table-plate">Table Plate</a></li><li><a href="#shop">Bundles</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#how">How it works</a></li><li><a href="https://nis1yv-dw.myshopify.com/pages/contact">Contact</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="https://nis1yv-dw.myshopify.com/pages/about-tapreview">About</a></li><li><a href="https://nis1yv-dw.myshopify.com/pages/reviews">Reviews</a></li><li><a href="https://nis1yv-dw.myshopify.com/policies/refund-policy">Returns</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 TapReview</span><span>Support: tapreviewbusinesshq@gmail.com</span></div>
+  </div>
+</footer>
+<div class="demo-note">Design demo of the TapReview redesign. Product images are the store's own renders.</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="cart" aria-label="Cart" aria-hidden="true">
+  <div class="dh"><h2>Your cart</h2><button class="ib" data-close aria-label="Close cart"><svg class="i"><use href="#x"/></svg></button></div>
+  <div class="db" id="lines"></div>
+  <div class="df" id="cartFoot"></div>
+</aside>
+<aside class="drawer left" id="menu" aria-label="Menu" aria-hidden="true">
+  <div class="dh"><a class="logo" href="#home"><span class="mark"><svg><use href="#nfc"/></svg></span>TapReview</a><button class="ib" data-close aria-label="Close menu"><svg class="i"><use href="#x"/></svg></button></div>
+  <nav class="db mnav" aria-label="Mobile"><a href="#shop">Shop all</a><a href="#how">How it works</a><a href="#business">For businesses</a><a href="#faq">FAQ</a><a href="https://nis1yv-dw.myshopify.com/pages/contact">Contact</a></nav>
+</aside>
+<dialog id="vid"><video id="video" src="demo.mp4" controls playsinline preload="none" poster="img/tr-how-step2.webp"></video><div class="vcap"><span>Illustrated demo of the tap flow (product renders).</span><button class="btn b-line" style="min-height:40px;padding:8px 16px" data-vclose>Close</button></div></dialog>
+<dialog id="co"><div class="msg"><h2>Checkout happens on Shopify</h2><p>This is a design demo, so the cart stops here. In the live theme this button opens Shopify's secure checkout.</p><button class="btn b-ink" data-coclose>Back to the store</button></div></dialog>
+
+<script>
+{
+const P=[
+ {id:'counter-stand',name:'Counter Stand',price:42.99,img:'counter-stand',kind:'single',tag:'Most popular',best:'For the counter, right where customers pay.',
+  lede:'An upright acrylic stand for your counter or reception desk. Customers tap it with their phone, or scan the QR code, and your Google review page opens.',
+  inc:['1 × TapReview Counter Stand, programmed with your Google review link'],gal:['counter-stand','tr-how-step2','tr-how-step1']},
+ {id:'tap-card',name:'Tap Card',price:32.99,img:'tap-card',kind:'single',best:'Hand it to customers, or keep it at the register.',
+  lede:'A slim, pocket-size card. Keep it at the register or hand it over after a visit, and one tap opens your Google review page.',
+  inc:['1 × TapReview Tap Card, programmed with your Google review link'],gal:['tap-card','tr-how-step3']},
+ {id:'table-plate',name:'Table Plate',price:37.99,img:'table-plate',kind:'single',best:'On tables, where guests tap from their seat.',
+  lede:'A flat, adhesive-backed plate for restaurant tables, café counters and service stations. Guests tap it without getting up.',
+  inc:['1 × TapReview Table Plate (white, adhesive-backed), programmed with your Google review link'],gal:['table-plate','tr-how-step1']},
+ {id:'counter-starter',name:'Counter Starter',price:69.99,img:'counter-starter',kind:'bundle',best:'Counter Stand plus a Tap Card.',
+  lede:'The stand stays at the register. The card goes where the stand can’t: a table, a service desk or the door.',
+  inc:['1 × TapReview Counter Stand','1 × TapReview Tap Card','Both programmed with your Google review link'],gal:['counter-starter','tr-how-step2']},
+ {id:'two-card-pack',name:'Two-Card Pack',price:59.99,img:'two-card-pack',kind:'bundle',best:'One for the register, one on the go.',
+  lede:'One card lives at the register. The other goes wherever the next happy customer is: the door, the service counter, or out on a job.',
+  inc:['2 × TapReview Tap Cards','Both programmed with the same review link'],gal:['two-card-pack','tr-how-step3']},
+ {id:'three-pack',name:'Multi-Location 3-Pack',price:89.99,img:'three-pack',kind:'bundle',best:'Three cards for three locations.',
+  lede:'Each location has its own Google review page. Each card can be programmed to a different location, so customers always land on the right page.',
+  inc:['3 × TapReview Tap Cards','Each card can use a different location’s review link'],gal:['three-pack','tr-how-step2']}];
+const FAQ=[
+ ['Does it work with iPhone and Android?','Yes. It works with NFC-enabled iPhones and most modern Android phones: the customer taps the back of their phone on it. Every product also has a QR code for phones without NFC.'],
+ ['Do my customers need an app?','No. Nothing to install for your customers or for you. The tap opens your review page in the phone’s browser.'],
+ ['How do I connect my Google review page?','Paste your Google review link and business name on the product page when you order. We program the product with that link and test it before it ships. You can find the link in your Google Business Profile under “Ask for reviews”.'],
+ ['Is there a monthly fee?','No. It’s a one-time purchase with no subscription.'],
+ ['Does it need Wi-Fi or a battery?','No. The NTAG215 chip is passive. The customer’s phone uses its own mobile data or Wi-Fi to open the page.'],
+ ['I have more than one location. What should I order?','Each product opens one review link. The Multi-Location 3-Pack lets you program each card to a different location.'],
+ ['How do I contact support?','Email tapreviewbusinesshq@gmail.com and a real person will reply.']];
+const $=s=>document.querySelector(s),money=n=>'$'+n.toFixed(2),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const im=n=>'img/'+n+'.webp';
+const card=p=>`<article class="card">${p.tag?`<span class="tag">${p.tag}</span>`:''}<div class="pic"><img src="${im(p.img)}" alt="TapReview ${p.name}" loading="lazy" width="600" height="600"></div><div class="cb"><h3><a href="#${p.id}">${p.name}</a></h3><p class="best">${p.best}</p><div class="cf"><span class="price">${money(p.price)}</span><a class="btn b-ink" href="#${p.id}">Choose</a></div></div></article>`;
+$('#homeGrid').innerHTML=P.filter(p=>p.kind==='single').map(card).join('');
+$('#bundlePills').innerHTML=P.filter(p=>p.kind==='bundle').map(p=>`<a class="pill" href="#${p.id}"><span class="th"><img src="${im(p.img)}" alt="" loading="lazy"></span>${p.name} <span>${money(p.price)}</span></a>`).join('');
+$('#faqList').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>${a}</p></details>`).join('');
+let filter='all';
+const FL=[['all','All products'],['single','Singles'],['bundle','Bundles']];
+const drawShop=()=>{$('#filters').innerHTML=FL.map(([k,l])=>`<button class="chip" style="cursor:pointer;min-height:44px${k===filter?';background:var(--ink);color:var(--bg);border-color:var(--ink)':''}" aria-pressed="${k===filter}" data-f="${k}">${l}</button>`).join('');
+ $('#shopGrid').innerHTML=P.filter(p=>filter==='all'||p.kind===filter).map(card).join('')};
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;drawShop()}});
+
+/* cart */
+let cart=[];try{cart=JSON.parse(localStorage.getItem('tr-cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('tr-cart',JSON.stringify(cart))}catch(e){}};
+const drawCart=()=>{const n=cart.reduce((a,l)=>a+l.q,0),c=$('#count');c.textContent=n;c.hidden=!n;
+ $('#cartBtn').setAttribute('aria-label',`Open cart, ${n} item${n===1?'':'s'}`);
+ if(!cart.length){$('#lines').innerHTML=`<div class="empty"><svg><use href="#ic-cart"/></svg><p>Your cart is empty.</p></div>`;$('#cartFoot').innerHTML=`<a class="btn b-ink wide" href="#shop" data-close>Browse products</a>`;return}
+ $('#lines').innerHTML=cart.map((l,i)=>{const p=P.find(x=>x.id===l.id);return `<div class="line"><img src="${im(p.img)}" alt=""><div><b>${p.name}</b><small>${esc(l.biz)}</small><small>${esc(l.link)}</small><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Decrease quantity">−</button><output>${l.q}</output><button data-q="${i}" data-d="1" aria-label="Increase quantity">+</button></div></div><div style="text-align:right"><b>${money(p.price*l.q)}</b><button class="rm" data-rm="${i}">Remove</button></div></div>`}).join('');
+ const sub=cart.reduce((a,l)=>a+P.find(x=>x.id===l.id).price*l.q,0);
+ $('#cartFoot').innerHTML=`<div class="tot"><span>Subtotal</span><span>${money(sub)}</span></div><p class="note">Free standard US shipping. Taxes calculated at checkout.</p><button class="btn b-blue wide" id="checkout">Checkout</button>`};
+$('#lines').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
+ if(q){const l=cart[+q.dataset.q];l.q=Math.max(1,Math.min(20,l.q+ +q.dataset.d))}
+ if(r)cart.splice(+r.dataset.rm,1);
+ if(q||r){save();drawCart()}});
+$('#cartFoot').addEventListener('click',e=>{if(e.target.id==='checkout')$('#co').showModal()});
+$('[data-coclose]').addEventListener('click',()=>{$('#co').close();closeAll()});
+
+/* drawers */
+let lastFocus=null;
+const open=id=>{lastFocus=document.activeElement;const d=$('#'+id);d.classList.add('on');d.setAttribute('aria-hidden','false');$('#scrim').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>d.querySelector('button,a').focus(),60)};
+const closeAll=()=>{document.querySelectorAll('.drawer.on').forEach(d=>{d.classList.remove('on');d.setAttribute('aria-hidden','true')});$('#scrim').classList.remove('on');document.body.style.overflow='';if(lastFocus)lastFocus.focus({preventScroll:true})};
+$('#cartBtn').addEventListener('click',()=>{drawCart();open('cart')});
+$('#menuBtn').addEventListener('click',()=>open('menu'));
+$('#scrim').addEventListener('click',closeAll);
+document.querySelectorAll('.drawer').forEach(d=>d.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.closest('a[href^="#"]'))closeAll()}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+
+/* video */
+const vd=$('#vid'),vv=$('#video');
+document.addEventListener('click',e=>{if(e.target.closest('[data-video]')){vd.showModal();vv.play().catch(()=>{})}});
+$('[data-vclose]').addEventListener('click',()=>vd.close());
+vd.addEventListener('close',()=>vv.pause());
+vd.addEventListener('click',e=>{if(e.target===vd)vd.close()});
+
+
+/* product page */
+const drawProduct=p=>{
+ const others=P.filter(x=>x.id!==p.id&&x.kind==='single').slice(0,3);
+ $('#v-product').innerHTML=`<div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="#home">Home</a><span aria-hidden="true">/</span><a href="#shop">Shop</a><span aria-hidden="true">/</span><span aria-current="page">${p.name}</span></nav>
+ <div class="pp"><div><div class="gal-main"><img id="gm" src="${im(p.gal[0])}" alt="TapReview ${p.name}" width="1200" height="1200"></div>
+ <div class="thumbs" role="group" aria-label="Product images">${p.gal.map((g,i)=>`<button aria-pressed="${!i}" data-g="${g}" aria-label="Show image ${i+1}"><img src="${im(g)}" alt=""></button>`).join('')}</div></div>
+ <div class="pi"><h1>TapReview ${p.name}</h1><p class="lede">${p.lede}</p>
+ <div class="pr"><span class="price">${money(p.price)}</span><small>One-time purchase</small></div>
+ <form class="buy" novalidate>
+  <div><label for="biz">Business name</label><input type="text" id="biz" autocomplete="organization" placeholder="e.g. Maison Café" aria-describedby="biz-e"><p class="err" id="biz-e">Enter your business name.</p></div>
+  <div><label for="link">Google review link</label><input type="url" id="link" inputmode="url" placeholder="https://g.page/r/…/review" aria-describedby="link-h link-e"><span class="hint" id="link-h">Find it in your Google Business Profile under “Ask for reviews”. We program it before shipping.</span><p class="err" id="link-e">Paste a full link that starts with https://</p></div>
+  <div class="qtyrow"><div class="qty"><button type="button" data-pq="-1" aria-label="Decrease quantity">−</button><output id="pq">1</output><button type="button" data-pq="1" aria-label="Increase quantity">+</button></div><button class="btn b-blue" type="submit">Add to cart<span class="ptw">&nbsp;· <span id="pt">${money(p.price)}</span></span></button></div>
+ </form>
+ <p class="ship"><svg class="i"><use href="#truck"/></svg><span><b style="color:var(--ink)">Free standard US shipping.</b> Programmed, tested and delivered in 5 to 10 business days. Express and international shipping at checkout.</span></p>
+ <div class="inc"><h3>What's in the box</h3><ul>${p.inc.map(i=>`<li>${i}</li>`).join('')}</ul></div>
+ <details><summary>How it works<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Place it where customers finish their visit. They tap their phone on it, or scan the QR code, and your Google review page opens. No app needed.</p></details>
+ <details><summary>Compatibility<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Works with NFC-enabled iPhones and most modern Android phones. The NTAG215 chip needs no battery or Wi-Fi; the phone uses its own connection to open the page.</p></details>
+ <details><summary>Returns and support<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Questions about your order? Email tapreviewbusinesshq@gmail.com. See the store's refund policy for returns.</p></details>
+ </div></div></div>
+ <section class="band alt"><div class="wrap"><div class="head"><h2>Pairs well with</h2></div><div class="grid">${others.map(card).join('')}</div></div></section>`;
+ let q=1;const f=$('#v-product form');
+ $('#v-product .thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;$('#gm').src=im(b.dataset.g);$('#gm').alt=b.dataset.g.startsWith('tr-')?'TapReview in use in a café':'TapReview '+p.name;
+  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ f.addEventListener('click',e=>{const b=e.target.closest('[data-pq]');if(b){q=Math.max(1,Math.min(20,q+ +b.dataset.pq));$('#pq').textContent=q;$('#pt').textContent=money(p.price*q)}});
+ const check=(el,ok)=>{el.setAttribute('aria-invalid',!ok);$('#'+el.id+'-e').classList.toggle('on',!ok);return ok};
+ f.addEventListener('submit',e=>{e.preventDefault();const bz=$('#biz'),ln=$('#link');
+  const a=check(bz,bz.value.trim().length>1),b=check(ln,/^https:\/\/\S+\.\S+/.test(ln.value.trim()));
+  if(!a){bz.focus();return} if(!b){ln.focus();return}
+  const ex=cart.find(l=>l.id===p.id&&l.link===ln.value.trim()&&l.biz===bz.value.trim());
+  if(ex)ex.q=Math.min(20,ex.q+q);else cart.push({id:p.id,q,biz:bz.value.trim(),link:ln.value.trim()});
+  save();drawCart();open('cart')});
+ ['biz','link'].forEach(id=>$('#'+id).addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true')check(e.target,id==='biz'?e.target.value.trim().length>1:/^https:\/\/\S+\.\S+/.test(e.target.value.trim()))}));
+};
+
+/* router */
+const route=()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(document.querySelector('.drawer.on')){lastFocus=null;closeAll()}const h=location.hash.slice(1),p=P.find(x=>x.id===h);
+ $('#v-home').hidden=!!p||h==='shop';$('#v-shop').hidden=h!=='shop';$('#v-product').hidden=!p;
+ document.querySelectorAll('nav.main a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h));
+ if(p){drawProduct(p);document.title='TapReview '+p.name;scrollTo(0,0)}
+ else if(h==='shop'){drawShop();document.title='Shop TapReview';scrollTo(0,0)}
+ else{document.title='TapReview redesign demo';const t=h&&h!=='home'&&document.getElementById(h);t?t.scrollIntoView():scrollTo(0,0)}};
+document.querySelectorAll('table.stack').forEach(t=>{const hs=[...t.rows[0].cells].map(c=>c.textContent.trim());[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>{if(c.tagName==='TD')c.dataset.l=hs[i]}))});
+addEventListener('hashchange',route);route();drawCart();
+}
+</script>
+</body>
+</html>

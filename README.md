@@ -5,20 +5,29 @@ Design work for the TapReview Shopify store (https://nis1yv-dw.myshopify.com), m
 
 | Path | What it is |
 |---|---|
-| `demo/` | Clickable demo of the full redesigned store: homepage, shop page, product pages with the review-link form, working cart, video. Open `demo/index.html`. |
-| `redesign/index.html` | Redesigned homepage. Open it in a browser. It uses the store's real product photos and copy. |
-| `design-system/tapreview/MASTER.md` | The design system: audit of the current site, colors, fonts, spacing, components, checklist. |
+| `demo/` | **Current design (v2).** Clickable demo of the whole store: cinematic hero, lineup, how it works, benefits, review estimator, honest reviews panel, comparison, buying assurances, FAQ, product pages with the review-link form, cart. Open `demo/index.html`. |
+| `shopify/sections/tr-review-estimator.liquid` | The review estimator as a Horizon section. It is self-contained (scoped CSS and JS) and its illustrative defaults are editable in the theme editor. |
+| `QA/ISSUE-REGISTER.md` | Audit findings, QA results and issue register (PASS/FAIL/OPEN), with what was and wasn't tested. |
+| `QA/scripts/` | The Playwright test suites used (`func.js`, `qa.js`, `calc.js`, `liq.js`) and the section generator. |
+| `QA/lh-*.json` | Lighthouse reports: live store (before) and demo. |
+| `redesign/index.html` | First homepage mockup (v1). Superseded by `demo/`. |
+| `design-system/tapreview/MASTER.md` | v1 audit and tokens. The audit (§2) still applies. The tokens are superseded by v2 (graphite/white, Geist), documented at the top of `demo/index.html`. |
 | `.claude/skills/ui-ux-pro-max/` | The UI UX Pro Max skill, so Claude Code can use it in this repo. |
 
-## Applying it to Shopify (Horizon theme)
+## Review estimator: how it calculates
 
-The live theme is Horizon 4.5.0 with custom `tr_*` homepage sections. To apply the redesign:
+- Taps per day = customers per day × tap rate.
+- Taps per week = taps per day × days open.
+- Taps per month = taps per day × days open × 30.44 ÷ 7, which is 30.44 days when open every day.
+- Completed reviews = taps × review completion rate.
 
-1. In Shopify admin, go to **Online Store → Themes → … → Duplicate** to make a safe copy of the live theme.
-2. **Theme settings → Typography**: set headings and body to *Plus Jakarta Sans*.
-3. **Theme settings → Colors**: use the tokens in `MASTER.md` §3 (background `#FAFAF7`, text `#0F172A`, primary button `#1D4ED8`).
-4. Rebuild the homepage in the section order from `MASTER.md` §6. Remove the duplicate video "how it works" section, the
-   "Why" and "Compatibility" sections (merged into the bento), and the placeholder review boxes.
-5. Preview the duplicate on a phone before you publish it.
+Nothing is rounded until display. The three scenario rates (0.25 %/20 %, 0.5 %/30 %, 1 %/40 %) are illustrative examples, labelled "Hypothetical" on the page. They are not measured data or industry averages.
 
-If you give Claude a theme export (or a Shopify CLI access token), it can turn `redesign/index.html` into real Liquid sections.
+## Adding the estimator to the live theme
+
+1. In Shopify admin, open **Online Store → Themes → … → Duplicate** to make a safe copy of the live theme.
+2. On the copy, choose **… → Edit code → Sections → Add a new section**, name it `tr-review-estimator`, and paste the file's contents.
+3. Open **Customize → Home page → Add section → Review estimator**. Place it after the benefits section.
+4. Preview on a phone, then publish. Retest per `QA/ISSUE-REGISTER.md` §2c on the live theme.
+
+The rest of the v2 design still needs to become Liquid sections. For that, give Claude a theme export (or a Shopify CLI theme access token) so the work can be built and verified against the real Horizon theme.

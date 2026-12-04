@@ -1,0 +1,12 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:900},reducedMotion:'reduce'});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()==='error'&&errs.push(m.text()));
+await p.goto('file://'+__dirname+'/liquid-test.html');await p.waitForTimeout(300);
+const r=await p.evaluate(()=>[...document.querySelectorAll('.tr-est')].map(s=>[s.querySelector('[id$="k-taps"]').textContent,s.querySelector('[id$="k-rev"]').textContent]));
+console.log('defaults both instances',JSON.stringify(r));
+await p.fill('#template--2__est-c-traffic','120');await p.waitForTimeout(100);
+const r2=await p.evaluate(()=>[...document.querySelectorAll('.tr-est')].map(s=>s.querySelector('[id$="k-rev"]').textContent));console.log('instance 2 edited, 1 untouched',JSON.stringify(r2));
+await p.click('#template--1__est-c-days label:nth-child(5)');await p.waitForTimeout(100);
+console.log('days radios independent',await p.evaluate(()=>[...document.querySelectorAll('.tr-est')].map(s=>s.querySelector('input[type=radio]:checked').value)));
+const dup=await p.evaluate(()=>{const m={};document.querySelectorAll('[id]').forEach(e=>m[e.id]=(m[e.id]||0)+1);return Object.keys(m).filter(k=>m[k]>1)});console.log('dup ids',dup);
+await p.addScriptTag({path:require.resolve('axe-core',{paths:['tools']})});console.log('axe',JSON.stringify(await p.evaluate(async()=>(await axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21aa','wcag22aa']})).violations.map(v=>v.id+':'+v.nodes.length))));
+console.log('scrollW',await p.evaluate(()=>document.documentElement.scrollWidth),'errors',errs);
+await p.locator('.tr-est').first().screenshot({path:__dirname+'/liq-390.png'});await b.close()})();

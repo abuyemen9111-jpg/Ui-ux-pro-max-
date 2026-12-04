@@ -3,525 +3,871 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TapReview redesign demo</title>
+<title>TapReview — NFC review stands and cards</title>
+<meta name="description" content="TapReview NFC counter stands, table plates and tap cards open your Google review page with one tap. Programmed before it ships. One-time purchase, free US standard shipping.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TapReview — Your reputation deserves more">
+<meta property="og:description" content="One tap connects your customers directly to your Google review page.">
+<meta property="og:image" content="img/tr-how-step2.webp">
+<meta name="theme-color" content="#0C0D0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2715%27 fill=%27%230C0D0F%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27 fill=%27none%27 stroke=%27%23FF4D1A%27 stroke-width=%272.5%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%273.5%27 fill=%27%23FF4D1A%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="image" href="img/tr-how-step2.webp" imagesrcset="img/tr-how-step2-800.webp 800w, img/tr-how-step2.webp 1280w" imagesizes="(min-width:1000px) 64vw, 100vw" fetchpriority="high">
 <style>
-/* VOICE: plain, confident shop talk for busy owners; no hype.
-   IDEA: the counter stand itself — white acrylic, one blue band, a single tap.
-   PICTURE: real café photo of a customer tapping the stand, large, under the headline.
-   COLOUR and TYPE: TapReview blue #1A56DB fields, white, ink; Plus Jakarta Sans 800/600/400.
-   LAYOUT: full-width blue hero into white bands; products in a 3-up grid; one cart drawer. */
+/* VOICE: calm, exact, confident. Short sentences, real facts only.
+   IDEA: the tap — a phone meets a passive chip and the field opens. Concentric "tap rings" are the brand mark.
+   PICTURE: the real counter stand being tapped in a café, with live rings at the contact point.
+   COLOUR and TYPE: graphite #0C0D0F and white fields, studio grey #F2F2F2 product stages, one signal vermilion for the rings. Geist + Geist Mono for specs.
+   LAYOUT: dark cinematic hero, then white editorial bands; products on grey stages; specs in mono tables. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#FFFFFF,#0D1117);--alt:light-dark(#F4F6FA,#151B24);--card:light-dark(#FFFFFF,#18202B);
-  --ink:light-dark(#0E1726,#EEF2F8);--soft:light-dark(#4A5568,#A9B4C4);--line:light-dark(#E3E8EF,#273140);
-  --blue:#1A56DB;--blue-d:#1446B8;--blue-ink:light-dark(#1A56DB,#7FA6FF);--photo:#F2F2F2;
-  --ok:light-dark(#0B7A4B,#4CC38A);--err:light-dark(#C0262D,#FF7B80);--r:16px;
-  --sh:0 1px 2px rgb(14 23 38/.06),0 10px 30px rgb(14 23 38/.08)}
+ --bg:light-dark(#FFFFFF,#0C0D0F);--bg2:light-dark(#F7F7F5,#131417);--ink:light-dark(#0C0D0F,#F2F2F0);--soft:light-dark(#5B616B,#A3A9B2);
+ --line:light-dark(#E6E6E3,#24262B);--stage:#F2F2F2;--graphite:#0C0D0F;--signal:#FF4D1A;--ok:light-dark(#0F7B4A,#53C98C);
+ --r:18px;--max:1240px;--ease:cubic-bezier(.2,.7,.1,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
-img,video{display:block;max-width:100%;height:auto}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
-h2{font-size:clamp(30px,4.2vw,44px);font-weight:800}
-h3{font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px)}
+h3{font-size:20px;letter-spacing:-.015em;line-height:1.25}
 p{margin:0}
-.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
-.band{padding:clamp(56px,8vw,104px) 0}
-.alt{background:var(--alt)}
-.sub{color:var(--soft);font-size:18px;max-width:58ch;margin-top:14px}
-.head{max-width:720px;margin-bottom:clamp(32px,4vw,48px)}
-.center{text-align:center;margin-left:auto;margin-right:auto}.center .sub{margin-left:auto;margin-right:auto}
-:focus-visible{outline:3px solid var(--blue-ink);outline-offset:3px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px}.skip:focus{left:8px}
+.mono{font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;letter-spacing:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(5vw,20px)}
+.band{padding:clamp(72px,10vw,136px) 0}
+.alt{background:var(--bg2)}
+.lead{color:var(--soft);font-size:clamp(17px,1.6vw,19px);max-width:56ch;margin-top:18px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.head .lead{margin-top:0}
+@media(max-width:860px){.head{grid-template-columns:1fr}}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;transition:top .2s}.skip:focus{top:12px}
 svg.i{width:20px;height:20px;flex:none}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid transparent;font-family:inherit;font-weight:700;font-size:16px;line-height:1;text-decoration:none;cursor:pointer;transition:background-color .18s,border-color .18s,transform .18s}
-.btn:active{transform:scale(.98)}
-.b-blue{background:var(--blue);color:#fff}.b-blue:hover{background:var(--blue-d)}
-.b-ink{background:var(--ink);color:var(--bg)}.b-ink:hover{opacity:.88}
-.b-white{background:#fff;color:#0E1726}.b-white:hover{background:#E8EEFC}
-.b-line{background:transparent;color:inherit;border-color:currentColor}
-.b-line:hover{background:rgb(127 127 127/.12)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid transparent;font:inherit;font-weight:600;font-size:15px;letter-spacing:-.01em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .2s var(--ease),color .2s,border-color .2s,transform .2s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn .arr{transition:transform .25s var(--ease)}.btn:hover .arr{transform:translateX(3px)}
+.b-ink{background:var(--ink);color:var(--bg)}.b-ink:hover{background:color-mix(in srgb,var(--ink) 82%,var(--bg))}
+.b-white{background:#fff;color:#0C0D0F}.b-white:hover{background:#E9E9E6}
+.b-ghost{border-color:currentColor;color:inherit;background:transparent}.b-ghost:hover{background:rgb(128 128 128/.14)}
 .wide{width:100%}
 
 /* header */
-.top{background:#0E1726;color:#DDE5F2;font-size:14px;text-align:center;padding:9px 16px}
-header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:20px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
-.mark{width:32px;height:32px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center}
-.mark svg{width:18px;height:18px}
-nav.main{display:flex;gap:26px}
-nav.main a{text-decoration:none;font-weight:600;font-size:15px;color:var(--soft)}
-nav.main a:hover,nav.main a[aria-current]{color:var(--ink)}
-.ib{position:relative;width:44px;height:44px;border-radius:12px;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
-.ib:hover{background:var(--alt)}
-.count{position:absolute;top:3px;right:1px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
-.count[hidden]{display:none}
+header{position:sticky;top:0;z-index:50;transition:background-color .3s,color .3s,border-color .3s;border-bottom:1px solid transparent}
+header.dark{background:#0C0D0F;color:#F2F2F0}
+header.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-color:var(--line);color:var(--ink)}
+.bar{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+.logo svg{width:26px;height:26px}
+nav.main{display:flex;gap:28px}
+nav.main a{display:inline-block;padding:10px 0;text-decoration:none;font-size:14px;font-weight:500;opacity:.72;transition:opacity .2s}
+nav.main a:hover,nav.main a[aria-current]{opacity:1}
+.ib{position:relative;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:inherit;cursor:pointer}
+.ib:hover{background:rgb(128 128 128/.14)}
+.count{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--signal);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
 .menu-b{display:none}
-@media(max-width:860px){nav.main{display:none}.menu-b{display:grid}}
+@media(max-width:880px){nav.main{display:none}.menu-b{display:grid}}
 
 /* hero */
-.hero{background:var(--blue);color:#fff;padding:clamp(48px,7vw,88px) 0 0;overflow:hidden}
-.hero h1{font-size:clamp(38px,6.4vw,68px);font-weight:800;max-width:15ch}
-.hero .sub{color:#DCE6FF;font-size:clamp(17px,2vw,20px)}
-.hero-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.ticks{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none;padding:0;margin:22px 0 0;font-weight:600;font-size:15px;color:#E8EEFF}
-.ticks li{display:flex;gap:7px;align-items:center}
-.ticks svg{width:18px;height:18px}
-.shot{margin-top:clamp(36px,5vw,56px);border-radius:24px 24px 0 0;overflow:hidden;aspect-ratio:16/8;background:#1446B8}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-@media(min-width:861px){.hero .wrap{text-align:center}.hero h1,.hero .sub{margin-left:auto;margin-right:auto}.hero .hero-row,.hero .ticks{justify-content:center}}
-@media(max-width:600px){.shot{aspect-ratio:4/3;border-radius:18px 18px 0 0}}
+.hero{background:#0C0D0F;color:#F2F2F0;padding:clamp(40px,6vw,88px) 0 clamp(56px,7vw,104px);overflow:hidden}
+.hero-g{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(32px,5vw,72px);align-items:stretch;margin-top:clamp(32px,4vw,56px)}
+.hero h1{font-size:clamp(46px,6.8vw,100px);letter-spacing:-.05em;line-height:.95;max-width:12ch}
+.hero .lead{color:#A3A9B2;font-size:clamp(17px,1.5vw,19px);margin-top:0;max-width:40ch}
+.hero-g>div:first-child{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;padding-bottom:4px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.frame{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/10;background:#1A1B1E;isolation:isolate}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:44% 50%;transform:scale(1.06);animation:push 14s var(--ease) forwards}
+@keyframes push{to{transform:scale(1)}}
+.rings{position:absolute;left:44%;top:53%;width:0;height:0;pointer-events:none}
+.rings span{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;border:1.5px solid var(--signal);opacity:0;animation:ring 3.2s var(--ease) infinite}
+.rings span:nth-child(2){animation-delay:.45s}.rings span:nth-child(3){animation-delay:.9s}
+@keyframes ring{0%{transform:scale(.25);opacity:0}15%{opacity:.95}100%{transform:scale(1.9);opacity:0}}
+.cap{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:rgb(12 13 15/.72);backdrop-filter:blur(8px);color:#F2F2F0;padding:8px 12px;border-radius:999px;font-size:13px}
+.cap i{width:8px;height:8px;border-radius:50%;background:var(--signal)}
+.specs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #24262B;margin-top:clamp(48px,6vw,80px);padding-top:24px;gap:16px}
+.specs div{color:#A3A9B2;font-size:14px;line-height:1.4}.specs b{display:block;color:#F2F2F0;font-weight:500;margin-bottom:2px}
+@media(max-width:1000px){.hero-g{grid-template-columns:1fr}.hero-g .frame{order:-1}.hero-g>div:first-child{display:block}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.specs div:last-child{grid-column:1/-1}}
+@media(max-width:600px){.frame{aspect-ratio:16/10}.hero-g{gap:24px;margin-top:24px}.ctas{margin-top:24px}.ctas .btn{flex:1 1 100%}.hero{padding-top:28px}}
 
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:26px;padding-bottom:26px;border-bottom:1px solid var(--line)}
-.fact{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--soft);line-height:1.4}
-.fact b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
-.fact svg{width:26px;height:26px;color:var(--blue-ink);flex:none}
-@media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* lineup */
+.lineup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:960px){.lineup{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.lineup{grid-template-columns:1fr}}
+.prod{position:relative;display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--stage);color:#0C0D0F}
+.prod .stagei{aspect-ratio:1/1;overflow:hidden}
+.prod .stagei img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.prod:hover .stagei img{transform:scale(1.035)}
+.prod .pb{padding:4px 24px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod h3 a{text-decoration:none}.prod h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.prod .use{color:#4C525B;font-size:15px}
+.prod .pf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px}
+.price{font-weight:600;font-size:20px;letter-spacing:-.02em;white-space:nowrap}
+.prod .btn{position:relative;z-index:2;min-height:44px;padding:0 18px;background:#0C0D0F;color:#fff}
+.badge{position:absolute;top:16px;left:16px;z-index:2;font-size:12px;font-weight:600;background:#fff;color:#0C0D0F;border-radius:99px;padding:5px 10px;box-shadow:0 1px 2px rgb(0 0 0/.08)}
+.packs{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;align-items:stretch}
+.packs>p{align-self:center;font-weight:600;padding-right:12px}
+.pack{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;border:1px solid var(--line);border-radius:16px;text-decoration:none;transition:border-color .2s,background-color .2s}
+.pack:hover{border-color:var(--ink)}
+.pack .th{width:56px;height:56px;border-radius:10px;background:var(--stage);overflow:hidden;flex:none}
+.pack .th img{width:100%;height:100%;object-fit:cover;transform:scale(1.35)}
+.pack b,.pack em{display:block;font-weight:600;font-size:15px;line-height:1.3;font-style:normal}.pack em{color:var(--ink);font-weight:500;margin-top:2px}.pack span{color:var(--soft);font-size:14px}
+@media(max-width:960px){.packs{grid-template-columns:1fr}.packs>p{padding:8px 0 0}}
 
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.stat{border-top:3px solid var(--ink);padding-top:20px}
-.num{font-size:clamp(44px,5vw,60px);font-weight:800;letter-spacing:-.04em;line-height:1}
-.stat p{color:var(--soft);margin-top:12px}
-.src{display:block;font-size:13px;color:var(--soft);margin-top:10px}
+/* how */
+.how{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:900px){.how{grid-template-columns:1fr}}
+.how-img{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--stage)}
+.how-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s var(--ease)}
+.how-img img.on{opacity:1}
+.tabs{display:grid;gap:4px}
+.tab{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 14px;text-align:left;padding:20px;border:0;border-radius:14px;background:none;color:inherit;font:inherit;cursor:pointer;transition:background-color .2s}
+.tab:hover{background:var(--bg2)}
+.tab[aria-selected=true]{background:var(--bg2)}
+.tab .n{font-family:'Geist Mono',monospace;font-size:13px;color:var(--soft);padding-top:3px}
+.tab b{font-size:19px;font-weight:600;letter-spacing:-.015em}
+.tab p{grid-column:2;color:var(--soft);display:none}
+.tab[aria-selected=true] p{display:block}
+.tech{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.tech{grid-template-columns:1fr}}
+.diagram{background:#0C0D0F;color:#F2F2F0;border-radius:var(--r);padding:28px;min-height:320px;display:flex;flex-direction:column}
+.diagram svg{width:100%;height:auto;flex:1;max-height:300px}
+.diagram p{color:#A3A9B2;font-size:14px;margin-top:12px}
+.spec-t{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.spec-t div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;padding:16px 22px;border-bottom:1px solid var(--line);font-size:15px}
+.spec-t div:last-child{border-bottom:0}
+.spec-t dt{color:var(--soft)}.spec-t dd{margin:0}
+dl{margin:0}
+
+/* benefits */
+.ben{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ben>div{background:var(--bg);padding:28px 24px 32px}
+.ben svg{width:28px;height:28px;margin-bottom:28px}
+.ben p{color:var(--soft);margin-top:8px;font-size:15px}
+@media(max-width:960px){.ben{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ben{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.stat{padding:28px 24px;border-radius:var(--r);background:var(--bg2)}
+.stat b{display:block;font-size:clamp(44px,5vw,64px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.stat p{color:var(--soft);margin-top:12px;font-size:15px}
+.src{font-size:13px;color:var(--soft);margin-top:14px}
 @media(max-width:760px){.stats{grid-template-columns:1fr}}
+.biz{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.biz span{border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:500}
 
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.step{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
-.step img{aspect-ratio:4/3;width:100%;object-fit:cover}
-.step div{padding:22px 22px 26px}
-.step p{color:var(--soft);margin-top:8px}
-.play{margin-top:28px}
-@media(max-width:760px){.steps{grid-template-columns:1fr}}
-
-/* products */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}}
-.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:box-shadow .2s,transform .2s}
-.card:hover{box-shadow:var(--sh);transform:translateY(-3px)}
-.pic{background:var(--photo);aspect-ratio:1/1}
-.pic img{width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;top:14px;left:14px;background:#0E1726;color:#fff;font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px}
-.cb{display:flex;flex-direction:column;gap:6px;padding:20px 22px 22px;flex:1}
-.cb h3 a{text-decoration:none}.cb h3 a::after{content:"";position:absolute;inset:0}
-.cb .best{color:var(--soft);font-size:15px}
-.cf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px}
-.price{font-size:23px;font-weight:800;white-space:nowrap}
-.cf .btn{position:relative;z-index:1;min-height:44px;padding:10px 20px;font-size:15px}
-.more{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
-.more b{margin-right:6px}
-.pill{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 16px 6px 6px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-weight:600;font-size:15px;background:var(--card)}
-.pill:hover{border-color:var(--ink)}
-.th{width:40px;height:40px;border-radius:99px;background:var(--photo);overflow:hidden;flex:none}.th img{width:100%;height:100%;object-fit:cover;transform:scale(1.7)}
-.pill span{color:var(--soft);font-weight:500;white-space:nowrap}
-
-/* businesses */
-.biz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
-.tile .ic{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue-ink);display:grid;place-items:center;margin-bottom:16px}
-.tile p{color:var(--soft);margin-top:8px;font-size:15px}
-@media(max-width:960px){.biz{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.biz{grid-template-columns:1fr}}
-.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 16px;font-weight:600;font-size:15px}
+/* reviews */
+.reviews{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.reviews{grid-template-columns:1fr}}
+.empty-r{border:1px dashed color-mix(in srgb,var(--ink) 28%,transparent);border-radius:var(--r);padding:32px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:220px}
+.empty-r .stars{display:flex;gap:4px;color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.empty-r .stars svg{width:22px;height:22px}
+.empty-r p{color:var(--soft)}
+.promise{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r)}
+.promise li{display:flex;gap:14px;padding:20px 22px;border-bottom:1px solid var(--line)}
+.promise li:last-child{border-bottom:0}
+.promise svg{color:var(--ok);margin-top:2px;flex:none}
+.promise b{display:block;font-weight:600}.promise span{color:var(--soft);font-size:15px}
 
 /* compare */
-.tw{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
-table{width:100%;border-collapse:collapse}
-th,td{padding:18px 20px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-thead th{font-size:17px}
-tbody th{width:170px;color:var(--soft);font-weight:600}
+.tw{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:18px 22px;border-bottom:1px solid var(--line)}
+thead th{font-size:16px;font-weight:600;background:var(--bg2)}
+thead th img{width:72px;height:72px;border-radius:12px;background:var(--stage);margin-bottom:10px}
+tbody th{font-weight:500;color:var(--soft);width:22%}
 tr:last-child>*{border-bottom:0}
-td .price{font-size:20px}
-@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding:14px 18px;border-bottom:1px solid var(--line)}.stack tbody th{display:block;border:0;padding:0 0 6px;width:auto;color:var(--ink);font-weight:800}.stack td{display:flow-root;border:0;padding:4px 0 4px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;font-weight:700;color:var(--ink)}}
+@media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:16px 18px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack tbody th{display:block;border:0;padding:0 0 8px;width:auto;color:var(--ink);font-weight:600}.stack td{display:flow-root;border:0;padding:5px 0 5px 8.5em}.stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.5em;color:var(--soft)}}
 
-/* honest + faq */
-.honest{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-.checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.checks li{display:flex;gap:12px;align-items:center;padding:16px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600}
-.checks svg{color:var(--ok)}
-@media(max-width:860px){.honest{grid-template-columns:1fr}}
-.faq{max-width:800px;margin:0 auto;display:grid;gap:10px}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px}
-summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:16px 20px;font-weight:700;cursor:pointer}
+/* faq */
+.faq-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:860px){.faq-g{grid-template-columns:1fr}}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;padding:16px 0;font-weight:600;font-size:17px;letter-spacing:-.01em;cursor:pointer}
 summary::-webkit-details-marker{display:none}
-summary svg{transition:transform .2s}details[open] summary svg{transform:rotate(45deg)}
-details p,details ul{padding:0 20px 20px;margin:0;color:var(--soft)}
-details ul{padding-left:40px}
+summary .pm{position:relative;width:14px;height:14px;flex:none}
+summary .pm::before,summary .pm::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s var(--ease)}
+summary .pm::after{transform:rotate(90deg)}
+details[open] .pm::after{transform:rotate(0)}
+details .a{padding:0 0 22px;color:var(--soft);max-width:62ch}
 
-.cta{background:var(--blue);color:#fff;text-align:center}
-.cta .sub{color:#DCE6FF}.cta .hero-row{justify-content:center}
+/* buy info */
+.assure{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.assure>div{padding:24px;border-radius:var(--r);background:var(--bg)}
+.assure svg{width:24px;height:24px;margin-bottom:18px}
+.assure p{color:var(--soft);font-size:15px;margin-top:6px}
+@media(max-width:960px){.assure{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.assure{grid-template-columns:1fr}}
 
-footer{padding:56px 0 40px;font-size:15px;color:var(--soft);border-top:1px solid var(--line)}
-.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
-footer h4{margin:0 0 10px;color:var(--ink);font-size:15px}
+/* final */
+.final{background:#0C0D0F;color:#F2F2F0;text-align:center;position:relative;overflow:hidden}
+.final h2{font-size:clamp(40px,6vw,76px);max-width:14ch;margin:0 auto}
+.final .lead{color:#A3A9B2;margin:20px auto 0}
+.final .ctas{justify-content:center}
+.final .bg-rings{position:absolute;left:50%;top:100%;width:0;height:0}
+.final .bg-rings span{position:absolute;border:1px solid #24262B;border-radius:50%}
+
+footer{padding:64px 0 40px;font-size:14px;color:var(--soft)}
+.fg{display:grid;grid-template-columns:1.6fr repeat(3,minmax(0,1fr));gap:32px}
+footer h2.fh{margin:0 0 12px;color:var(--ink);font-size:14px;font-weight:600;letter-spacing:0;line-height:1.4}
 footer ul{list-style:none;margin:0;padding:0}
-footer li a{display:inline-block;padding:5px 0;text-decoration:none}
-footer li a:hover{color:var(--ink)}
-.legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer li a{display:inline-block;padding:6px 0;text-decoration:none}footer li a:hover{color:var(--ink)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
 @media(max-width:760px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
 
 /* product page */
-.crumb{display:flex;gap:8px;font-size:14px;color:var(--soft);padding:22px 0}
+.crumb{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--soft);padding:24px 0}
 .crumb a{text-decoration:none}.crumb a:hover{color:var(--ink)}
-.pp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);padding-bottom:72px}
-@media(max-width:860px){.pp{grid-template-columns:1fr}}
-.gal-main{border-radius:20px;overflow:hidden;background:var(--photo);aspect-ratio:1/1}
-.gal-main img{width:100%;height:100%;object-fit:cover}
-.thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;scroll-snap-type:x mandatory}
-.thumbs button{flex:none;width:84px;height:84px;padding:0;border-radius:12px;overflow:hidden;border:2px solid transparent;background:var(--photo);cursor:pointer;scroll-snap-align:start}
-.thumbs button[aria-pressed=true]{border-color:var(--blue-ink)}
+.pdp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:start;padding-bottom:clamp(64px,8vw,112px)}
+@media(max-width:900px){.pdp{grid-template-columns:1fr}}
+.gal{position:sticky;top:88px}
+@media(max-width:900px){.gal{position:static;margin:0 calc(-1*max(5vw,20px))}}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:var(--r);background:var(--stage);scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+@media(max-width:900px){.slides{border-radius:0}}
+.slides figure{flex:0 0 100%;margin:0;scroll-snap-align:center;aspect-ratio:1/1}
+.slides img{width:100%;height:100%;object-fit:cover}
+.gnav{display:flex;align-items:center;gap:10px;margin-top:12px}
+@media(max-width:900px){.gnav{padding:0 max(5vw,20px)}}
+.thumbs{display:flex;gap:8px;flex:1;overflow-x:auto;scrollbar-width:none}
+.thumbs button{flex:none;width:64px;height:64px;padding:0;border:1.5px solid transparent;border-radius:12px;overflow:hidden;background:var(--stage);cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
+.thumbs button[aria-current=true]{opacity:1;border-color:var(--ink)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
-.pi h1{font-size:clamp(30px,4vw,42px);font-weight:800}
-.pi .lede{color:var(--soft);font-size:17px;margin-top:14px}
-.pr{display:flex;align-items:baseline;gap:12px;margin-top:18px}
-.pr .price{font-size:30px}
-.pr small{color:var(--ok);font-weight:700;font-size:14px}
-form.buy{margin-top:26px;display:grid;gap:18px;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--alt)}
-label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
-.hint{display:block;font-weight:500;color:var(--soft);font-size:14px;margin-top:6px}
-input[type=text],input[type=url]{width:100%;min-height:50px;padding:12px 14px;font-family:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px}
-input:focus{outline:none;border-color:var(--blue-ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
-input[aria-invalid=true]{border-color:var(--err)}
-.err{color:var(--err);font-size:14px;font-weight:600;margin-top:6px;display:none}
-.err.on{display:block}
-.qtyrow{display:flex;gap:12px}
-.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:99px;background:var(--card)}
-.qty button{width:44px;height:48px;border:0;background:none;color:inherit;font-size:20px;cursor:pointer;border-radius:99px}
-.qty output{min-width:28px;text-align:center;font-weight:700}
-.qtyrow .btn{flex:1;white-space:nowrap;padding:12px 18px}@media(max-width:420px){.ptw{display:none}}
-.ship{display:flex;gap:10px;align-items:flex-start;color:var(--soft);font-size:15px;margin-top:16px}
-.ship svg{color:var(--blue-ink);margin-top:2px}
-.inc{margin-top:28px}
-.inc h3{font-size:17px;margin-bottom:10px}
-.inc ul{margin:0;padding-left:20px;color:var(--soft)}
-.pi details{margin-top:10px}
+.arrows{display:flex;gap:6px}
+.arrows .ib{border:1px solid var(--line);border-radius:99px}
+.pi h1:focus{outline:none}.pi h1{font-size:clamp(34px,3.8vw,48px);letter-spacing:-.04em}
+.pi .sum{color:var(--soft);font-size:17px;margin-top:16px}
+.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-top:22px}
+.pr .price{font-size:28px}
+.pr small{color:var(--soft);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;background:var(--bg2);border-radius:99px;padding:6px 12px}
+.chips svg{width:14px;height:14px;color:var(--ok)}
+form.buy{margin-top:28px;display:grid;gap:18px}
+fieldset{border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:0;display:grid;gap:16px}
+legend{padding:0 6px;font-weight:600;font-size:15px}
+legend small{font-weight:400;color:var(--soft)}
+label{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+input[type=text],input[type=url]{width:100%;min-height:50px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:12px;transition:border-color .2s,box-shadow .2s}
+input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--signal) 35%,transparent)}
+input[aria-invalid=true]{border-color:#C62828}
+.hint{display:block;color:var(--soft);font-size:13px;margin-top:6px}
+.err{display:none;color:light-dark(#B3261E,#FF8A80);font-size:13px;font-weight:500;margin-top:6px}.err.on{display:block}
+.find{font-size:14px}
+.find summary{min-height:44px;font-size:14px;font-weight:500;padding:8px 0}
+.find ol{margin:0 0 12px;padding-left:20px;color:var(--soft)}
+.find,.find:first-child{border:0}
+.row{display:flex;gap:10px}
+.qty{display:flex;align-items:center;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:99px;flex:none}
+.qty button{width:44px;height:48px;border:0;background:none;color:inherit;font-size:18px;cursor:pointer;border-radius:99px}
+.qty output{min-width:24px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.row .btn{flex:1}@media(max-width:380px){.ptw{display:none}}
+.info{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--line)}
+.info li{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--soft)}
+.info b{color:var(--ink);font-weight:600}
+.info svg{width:20px;height:20px;flex:none;color:var(--ink);margin-top:2px}
+.pi details summary{font-size:16px}
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s var(--ease)}
+.buybar.on{transform:none}
+.buybar div{flex:1;font-size:13px;color:var(--soft);line-height:1.3}.buybar b{display:block;color:var(--ink);font-size:15px}
+@media(max-width:900px){.buybar{display:flex}}
 
-/* drawer + dialogs */
-.scrim{position:fixed;inset:0;background:rgb(5 10 20/.5);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+/* drawers */
+.scrim{position:fixed;inset:0;z-index:60;background:rgb(0 0 0/.45);opacity:0;pointer-events:none;transition:opacity .3s}
 .scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:70;background:var(--bg);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.7,.2,1);box-shadow:-10px 0 40px rgb(0 0 0/.15)}
-.drawer.left{left:0;right:auto;transform:translateX(-100%)}
-.drawer.on{transform:none}
-.dh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 14px 22px;border-bottom:1px solid var(--line)}
-.dh h2{font-size:20px;letter-spacing:-.01em}
-.db{flex:1;overflow-y:auto;padding:18px 22px}
-.df{padding:18px 22px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:12px}
-.line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-.line img{width:72px;height:72px;border-radius:10px;background:var(--photo);object-fit:cover}
-.line b{display:block;font-size:15px;line-height:1.3}
-.line small{display:block;color:var(--soft);font-size:13px;overflow-wrap:anywhere;margin-top:2px}
-.line .qty{margin-top:8px;width:max-content}.line .qty button{width:36px;height:36px}
-.rm{background:none;border:0;color:var(--soft);font-family:inherit;font-weight:600;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 0;margin-top:4px}
-.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px}
-.note{font-size:14px;color:var(--soft)}
-.empty{text-align:center;padding:40px 10px;color:var(--soft)}
-.empty svg{width:40px;height:40px;margin:0 auto 12px;color:var(--line)}
-.mnav a{display:flex;align-items:center;min-height:52px;font-weight:700;font-size:18px;text-decoration:none;border-bottom:1px solid var(--line)}
-dialog{border:0;padding:0;border-radius:18px;background:var(--bg);color:var(--ink);width:min(960px,94vw);box-shadow:0 30px 80px rgb(0 0 0/.4)}
-dialog::backdrop{background:rgb(5 10 20/.7)}
-dialog video{width:100%;aspect-ratio:16/9;background:#000}
-.vcap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;font-size:14px;color:var(--soft)}
-#co{width:min(460px,92vw)}.msg{padding:28px}
-.msg h2{font-size:24px;margin-bottom:10px}.msg p{color:var(--soft);margin-bottom:20px}
-.demo-note{font-size:13px;color:var(--soft);text-align:center;padding:10px 16px;background:var(--alt)}
+.drawer{position:fixed;top:0;bottom:0;right:0;z-index:70;width:min(440px,100%);background:var(--bg);display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
+.drawer.left{right:auto;left:0;transform:translateX(-100%)}
+.drawer.on{transform:none;visibility:visible;transition:transform .35s var(--ease)}
+.dh{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 12px 0 24px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:18px;letter-spacing:-.02em}
+.db{flex:1;overflow-y:auto;padding:8px 24px}
+.df{display:grid;gap:12px;padding:20px 24px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.line{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.line img{width:76px;height:76px;border-radius:12px;background:var(--stage);object-fit:cover}
+.line b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.line small{display:block;color:var(--soft);font-size:13px;overflow-wrap:anywhere}
+.line .qty{margin-top:10px;width:max-content}.line .qty button{width:36px;height:36px}
+.rm{border:0;background:none;color:var(--soft);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:8px 0}
+.tot{display:flex;justify-content:space-between;font-weight:600;font-size:17px}
+.note{color:var(--soft);font-size:13px}
+.empty{padding:56px 0;text-align:center;color:var(--soft)}
+.mnav a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--line);font-size:20px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+dialog{border:0;padding:0;border-radius:20px;background:var(--bg);color:var(--ink);width:min(460px,92vw);box-shadow:0 30px 80px rgb(0 0 0/.35)}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+.msg{padding:28px}.msg h2{font-size:24px;margin-bottom:10px}.msg p{color:var(--soft);margin-bottom:22px}
+.demo{text-align:center;font-size:12px;color:var(--soft);padding:12px 16px;border-top:1px solid var(--line)}
+
+/* motion */
+/* review estimator */
+.est{background:#0C0D0F;color:#F2F2F0;color-scheme:dark}
+.est .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#A3A9B2;margin-bottom:18px}
+.est .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--signal)}
+.calc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
+@media(max-width:960px){.calc{grid-template-columns:1fr}}
+.pan{background:#131417;border:1px solid #24262B;border-radius:var(--r);padding:clamp(20px,3vw,32px)}
+.pan fieldset{border:0;margin:0;padding:0;min-width:0}
+.pan fieldset+fieldset{margin-top:28px;padding-top:28px;border-top:1px solid #24262B;border-radius:0}
+.pan legend{float:left;width:100%;padding:0;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#A3A9B2;margin-bottom:6px}
+.pan legend+*{clear:both}.fld{margin-top:20px}
+.fld .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fld label,.fld .lbl{font-weight:600;font-size:15px}
+.num{display:flex;align-items:center;gap:6px;background:#0C0D0F;border:1px solid #2E3137;border-radius:10px;padding:0 12px;height:44px;transition:border-color .2s}
+.num:focus-within{border-color:#F2F2F0;box-shadow:0 0 0 1px #F2F2F0}.num input:focus-visible{outline:none}
+.num input{width:6.5ch;height:100%;border:0;background:none;color:inherit;font:500 16px 'Geist Mono',ui-monospace,monospace;text-align:right;font-variant-numeric:tabular-nums;outline:none;-moz-appearance:textfield}
+.num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.num span{color:#A3A9B2;font-size:14px}
+.num.bad{border-color:#FF8A80}
+.fld .help{color:#A3A9B2;font-size:14px;line-height:1.5;margin-top:8px}
+.fld .err{color:#FF8A80}
+input[type=range].sl{--p:50%;-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:4px 0 0;background:none;cursor:pointer;touch-action:pan-y}
+.sl::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,#F2F2F0 var(--p),#2E3137 var(--p))}
+.sl::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,#F2F2F0 var(--p),#2E3137 var(--p))}
+.sl::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 6px rgb(255 255 255/.08),0 2px 8px rgb(0 0 0/.5);transition:box-shadow .2s}
+.sl::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 6px rgb(255 255 255/.08)}
+.sl:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgb(255 77 26/.25),0 2px 8px rgb(0 0 0/.5)}
+.sl:focus-visible{outline:none}.sl:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #0C0D0F,0 0 0 5px var(--signal)}
+.sl:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px #0C0D0F,0 0 0 5px var(--signal)}
+.seg{display:flex;gap:4px;padding:4px;background:#0C0D0F;border:1px solid #24262B;border-radius:12px;margin-top:10px}
+.seg label{flex:1;position:relative;display:grid;place-items:center;min-height:40px;padding:0 6px;border-radius:9px;font-size:14px;font-weight:500;color:#A3A9B2;cursor:pointer;text-align:center;line-height:1.2;transition:background-color .2s,color .2s}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:#F2F2F0;color:#0C0D0F}
+.seg label:has(input:focus-visible){outline:2px solid var(--signal);outline-offset:2px}
+.seg label:hover:not(:has(input:checked)){color:#F2F2F0}
+.assume{margin-top:14px;font-size:14px;color:#A3A9B2}
+.linkb{background:none;border:0;padding:10px 0;color:#F2F2F0;font:inherit;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;border:1px solid #2E3137;font-size:13px;font-weight:500;color:#F2F2F0}
+.chip i{width:7px;height:7px;border-radius:50%;background:#A3A9B2}
+.chip.hyp i{background:var(--signal)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.kpi>div{padding:20px;border-radius:14px;background:#0C0D0F;border:1px solid #24262B}
+.kpi .k-l{display:block;font-size:14px;color:#A3A9B2;font-weight:500}
+.kpi b{display:block;font-size:clamp(40px,5.4vw,64px);font-weight:600;letter-spacing:-.045em;line-height:1.05;margin-top:8px;font-variant-numeric:tabular-nums}
+.kpi .k-u{display:block;font-size:13px;color:#A3A9B2;margin-top:4px}
+.kpi .rev{border-color:rgb(255 77 26/.45)}
+.formula{margin-top:14px;color:#A3A9B2;line-height:1.7;overflow-wrap:anywhere}
+.formula b{color:#F2F2F0;font-weight:500}
+.per{width:100%;border-collapse:collapse;margin-top:20px;font-variant-numeric:tabular-nums}
+.per th,.per td{padding:12px 8px;text-align:right;border-bottom:1px solid #24262B;font-size:15px}
+.per th{font-weight:500;color:#A3A9B2;font-size:13px}
+.per th:first-child,.per td:first-child{text-align:left;padding-left:0}
+.per td:last-child,.per th:last-child{padding-right:0}
+.per tbody th{color:#F2F2F0;font-size:15px}
+.cmp-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cmp-h h3{font-size:17px}
+.cmp-h .seg{margin-top:0;min-width:240px}
+.bars{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:18px}
+.bars li{display:grid;gap:8px}
+.bars .bt{display:flex;justify-content:space-between;gap:12px;font-size:14px;flex-wrap:wrap}
+.bars .bt b{font-weight:600}
+.bars .bt span{color:#A3A9B2}
+.bars li.on .bt b::after{content:" · editing";color:var(--signal);font-weight:500}
+.track{display:grid;gap:4px}
+.br{display:grid;grid-template-columns:minmax(0,1fr) 9ch;align-items:center;gap:10px;font-size:13px;color:#A3A9B2;font-variant-numeric:tabular-nums}
+.br>div{height:10px;border-radius:9px;background:#1B1D21;overflow:hidden}
+.br>div>i{display:block;height:100%;width:0;border-radius:9px;background:#6B717B;transition:width .5s var(--ease)}
+.br.r>div>i{background:var(--signal)}
+.br span{text-align:right;color:#F2F2F0}
+.legend{display:flex;gap:18px;font-size:13px;color:#A3A9B2;margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:3px;background:#6B717B}.legend .r i{background:var(--signal)}
+.fine{margin-top:20px;padding:20px 24px;border-radius:var(--r);border:1px solid #24262B;color:#A3A9B2;font-size:14px;line-height:1.6}
+.fine strong{color:#F2F2F0;font-weight:600}
+.fine ul{margin:8px 0 0;padding-left:18px}
+@media(max-width:520px){.kpi{grid-template-columns:1fr}.kpi b{font-size:44px}.per th,.per td{padding:10px 4px;font-size:14px}.cmp-h .seg{min-width:0;width:100%}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.frame img{transform:none}.rings{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8.3a6 6 0 0 1 0 7.4M10 6a10 10 0 0 1 0 12M14 4a14 14 0 0 1 0 16"/></symbol>
-<symbol id="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
-<symbol id="ic-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></symbol>
-<symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-<symbol id="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-<symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></symbol>
-<symbol id="tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol>
-<symbol id="bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
-<symbol id="phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
-<symbol id="truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
-<symbol id="batt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M2 2l20 20"/></symbol>
-<symbol id="shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="mark" viewBox="0 0 32 32"><circle cx="16" cy="16" r="4" fill="var(--signal)"/><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2" opacity=".4"/></symbol>
+<symbol id="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+<symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></symbol>
+<symbol id="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="larr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></symbol>
+<symbol id="truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+<symbol id="ret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5 4 9l4 4"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="prog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/><path d="m10 12 1.5 1.5L14 11"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol>
 </defs></svg>
 
-<div class="top">Programmed with your Google review link before it ships. Ready to use out of the box.</div>
-<header>
-  <div class="wrap bar">
-    <a class="logo" href="#home" aria-label="TapReview home"><span class="mark"><svg><use href="#nfc"/></svg></span>TapReview</a>
-    <nav class="main" aria-label="Main"><a href="#shop">Shop</a><a href="#how">How it works</a><a href="#business">For businesses</a><a href="#faq">FAQ</a></nav>
-    <button class="ib" id="cartBtn" aria-label="Open cart"><svg class="i"><use href="#ic-cart"/></svg><span class="count" id="count" hidden>0</span></button>
-    <button class="ib menu-b" id="menuBtn" aria-label="Open menu"><svg class="i"><use href="#ic-menu"/></svg></button>
-  </div>
+<header class="dark" id="hdr">
+ <div class="wrap bar">
+  <a class="logo" href="#home" aria-label="TapReview home"><svg aria-hidden="true"><use href="#mark"/></svg>TapReview</a>
+  <nav class="main" aria-label="Main"><a href="#lineup">Products</a><a href="#how">How it works</a><a href="#business">For business</a><a href="#faq">FAQ</a></nav>
+  <button class="ib" id="cartBtn" aria-label="Cart, 0 items"><svg class="i" aria-hidden="true"><use href="#bag"/></svg><span class="count" id="count" hidden>0</span></button>
+  <button class="ib menu-b" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg class="i" aria-hidden="true"><use href="#ic-menu"/></svg></button>
+ </div>
 </header>
 
 <main id="content">
 <div id="v-home">
-  <section class="hero">
-    <div class="wrap">
-      <h1>One tap from happy customer to Google review.</h1>
-      <p class="sub">Your customers mean to leave a review, then forget. TapReview sits on your counter, so one tap opens your Google review page before they walk out.</p>
-      <div class="hero-row">
-        <a class="btn b-white" href="#shop">Shop TapReview</a>
-        <button class="btn b-line" data-video><svg class="i"><use href="#play"/></svg>Watch it work (0:33)</button>
-      </div>
-      <ul class="ticks">
-        <li><svg><use href="#ck"/></svg>No app to download</li><li><svg><use href="#ck"/></svg>No subscription</li><li><svg><use href="#ck"/></svg>iPhone and Android</li>
-      </ul>
-      <div class="shot"><img src="img/tr-how-step2.webp" alt="A customer taps their phone on a TapReview counter stand at a café counter" width="1280" height="720" fetchpriority="high"></div>
+ <section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+   <h1 id="h1">Your reputation deserves more.</h1>
+   <div class="hero-g">
+    <div>
+     <p class="lead">Make leaving a review effortless. One tap connects your customers directly to your review page, helping your business turn great experiences into stronger online visibility.</p>
+     <div class="ctas"><a class="btn b-white" href="#lineup">Explore TapReview <svg class="i arr" aria-hidden="true"><use href="#arr"/></svg></a><a class="btn b-ghost" href="#how">See how it works</a></div>
     </div>
-  </section>
-
-  <div class="wrap facts" aria-label="Key facts">
-    <div class="fact"><svg><use href="#tag"/></svg><div><b>From $32.99</b>Pay once, nothing to renew</div></div>
-    <div class="fact"><svg><use href="#bolt"/></svg><div><b>Programmed for you</b>Works the day it arrives</div></div>
-    <div class="fact"><svg><use href="#phone"/></svg><div><b>Tap or scan</b>NFC, with a QR code as backup</div></div>
-    <div class="fact"><svg><use href="#truck"/></svg><div><b>Free US shipping</b>5 to 10 business days</div></div>
+    <div class="frame">
+     <img src="img/tr-how-step2.webp" srcset="img/tr-how-step2-800.webp 800w, img/tr-how-step2.webp 1280w" sizes="(min-width:1000px) 64vw, 100vw" alt="A customer holds their phone against a TapReview counter stand at a café counter" width="1280" height="720" fetchpriority="high">
+     <div class="rings" aria-hidden="true"><span></span><span></span><span></span></div>
+     <div class="cap" aria-hidden="true"><i></i>Tap to open the review page</div>
+    </div>
+   </div>
+   <div class="specs" aria-label="At a glance">
+    <div><b>One tap</b>NFC, plus a QR code</div>
+    <div><b>No app</b>Opens in the phone's browser</div>
+    <div><b>Pay once</b>No subscription</div>
+    <div><b>Programmed for you</b>Checked before it ships</div>
+    <div><b>Free US shipping</b>Standard, 5–10 business days</div>
+   </div>
   </div>
+ </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="head"><h2>New customers judge you by your review count.</h2><p class="sub">Your regulars know you're good. Someone choosing between you and the place down the street only sees how many reviews you have, and how recent they are.</p></div>
-      <div class="stats">
-        <div class="stat"><div class="num">47%</div><p>of consumers won't use a business with fewer than 20 reviews.</p><span class="src">BrightLocal, 2026</span></div>
-        <div class="stat"><div class="num">74%</div><p>focus on reviews written in the last three months, so a profile has to keep moving.</p><span class="src">BrightLocal, 2026</span></div>
-        <div class="stat"><div class="num">47%</div><p>of small businesses have fewer than 20 Google reviews: right where customers stop considering them.</p><span class="src">BrightLocal, 2026</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band alt" id="how">
-    <div class="wrap">
-      <div class="head"><h2>How it works</h2><p class="sub">Three steps, and none of them are work.</p></div>
-      <div class="steps">
-        <article class="step"><img src="img/tr-how-step1.webp" alt="TapReview counter stand and table plate in a café" loading="lazy" width="1280" height="720"><div><h3>Place it</h3><p>On the counter, a table or by the register, wherever customers finish happy.</p></div></article>
-        <article class="step"><img src="img/tr-how-step2.webp" alt="A customer tapping a phone on the stand" loading="lazy" width="1280" height="720"><div><h3>They tap</h3><p>The same motion as paying with their phone. No app and no searching for your business.</p></div></article>
-        <article class="step"><img src="img/tr-how-step3.webp" alt="A Google review page open on a customer's phone" loading="lazy" width="1280" height="853"><div><h3>They review</h3><p>Your Google review page opens. They pick the stars, write a line, and they're done.</p></div></article>
-      </div>
-      <button class="btn b-line play" data-video><svg class="i"><use href="#play"/></svg>Watch the 33-second demo</button>
-    </div>
-  </section>
-
-  <section class="band" id="products">
-    <div class="wrap">
-      <div class="head"><h2>Pick where your reviews happen.</h2><p class="sub">All three are programmed with your review link before they ship. The only difference is where they live.</p></div>
-      <div class="grid" id="homeGrid"></div>
-      <div class="more"><b>Need more than one?</b><span id="bundlePills" style="display:contents"></span></div>
-    </div>
-  </section>
-
-  <section class="band alt" id="business">
-    <div class="wrap">
-      <div class="head center"><h2>Made for businesses with a counter or a table.</h2></div>
-      <div class="chips"><span class="chip">Cafés</span><span class="chip">Restaurants</span><span class="chip">Retail stores</span><span class="chip">Salons and barbers</span><span class="chip">Hotels</span><span class="chip">Clinics</span><span class="chip">Gyms</span></div>
-      <div class="biz">
-        <div class="tile"><div class="ic"><svg class="i"><use href="#bolt"/></svg></div><h3>No setup</h3><p>Paste your review link when you order. We program it and test it before it ships.</p></div>
-        <div class="tile"><div class="ic"><svg class="i"><use href="#phone"/></svg></div><h3>Works with their phone</h3><p>Any NFC iPhone or Android. Older phones can scan the QR code instead.</p></div>
-        <div class="tile"><div class="ic"><svg class="i"><use href="#batt"/></svg></div><h3>No battery, no Wi-Fi</h3><p>The NTAG215 chip is passive. Nothing to charge, nothing to connect.</p></div>
-        <div class="tile"><div class="ic"><svg class="i"><use href="#tag"/></svg></div><h3>Pay once</h3><p>No subscription and no monthly fees. Ever.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="head"><h2>Which one is right for you?</h2></div>
-      <div class="tw"><table class="stack">
-        <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Tap Card</th><th scope="col">Counter Stand</th><th scope="col">Table Plate</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Form</th><td>Slim, pocket-size card</td><td>Upright acrylic stand</td><td>Flat, adhesive-backed plate</td></tr>
-          <tr><th scope="row">Best spot</th><td>Handed over, or kept at the register</td><td>At checkout, where people pay</td><td>On tables, where guests sit</td></tr>
-          <tr><th scope="row">Price</th><td><span class="price">$32.99</span></td><td><span class="price">$42.99</span></td><td><span class="price">$37.99</span></td></tr>
-          <tr><th scope="row"><span class="sr">Link</span></th><td><a href="#tap-card">See the Tap Card</a></td><td><a href="#counter-stand">See the Counter Stand</a></td><td><a href="#table-plate">See the Table Plate</a></td></tr>
-        </tbody>
-      </table></div>
-    </div>
-  </section>
-
-  <section class="band alt">
-    <div class="wrap honest">
-      <div><h2>We're a new store, and we won't fake reviews.</h2><p class="sub">Every review on this site comes from a verified buyer, collected by Judge.me after a real order. We can't write, buy or edit them. Be one of the first businesses to try TapReview.</p></div>
-      <ul class="checks"><li><svg class="i"><use href="#shield"/></svg>Verified-buyer reviews only</li><li><svg class="i"><use href="#ck"/></svg>Every product tested before it ships</li><li><svg class="i"><use href="#ck"/></svg>Email support from a real person</li></ul>
-    </div>
-  </section>
-
-  <section class="band" id="faq">
-    <div class="wrap">
-      <div class="head center"><h2>Common questions</h2></div>
-      <div class="faq" id="faqList"></div>
-    </div>
-  </section>
-
-  <section class="band cta">
-    <div class="wrap"><h2>Make your next happy customer count.</h2><p class="sub">One-time purchase. Free US shipping. Programmed before it ships.</p><div class="hero-row"><a class="btn b-white" href="#shop">Shop TapReview</a></div></div>
-  </section>
-</div>
-
-<div id="v-shop" hidden>
-  <div class="wrap band" style="padding-top:40px">
-    <div class="head"><h2>Shop TapReview</h2><p class="sub">Every product is programmed with your Google review link before it ships.</p></div>
-    <div class="chips" role="group" aria-label="Filter" style="justify-content:flex-start;margin-bottom:24px" id="filters"></div>
-    <div class="grid" id="shopGrid"></div>
+ <section class="band" id="lineup" aria-labelledby="lineup-h">
+  <div class="wrap">
+   <div class="head rv"><h2 id="lineup-h">One tap. Three ways to place it.</h2><p class="lead">Each one opens your Google review page. Pick the one that sits where your customers finish happy.</p></div>
+   <div class="lineup" id="lineupGrid"></div>
+   <div class="packs rv" id="packs"><p>Need more than one?</p></div>
   </div>
+ </section>
+
+ <section class="band alt" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+   <div class="head rv"><h2 id="how-h">From visit to review in three steps.</h2><p class="lead">No app, no searching for your business, no typing a web address. The tap does the work.</p></div>
+   <div class="how rv">
+    <div class="how-img" id="howImg">
+     <img class="on" src="img/tr-how-step1-800.webp" srcset="img/tr-how-step1-800.webp 800w, img/tr-how-step1.webp 1280w" sizes="(min-width:900px) 55vw, 100vw" alt="TapReview counter stand, table plate and tap card on a café counter" width="1280" height="720" loading="lazy">
+     <img src="img/tr-how-step2-800.webp" srcset="img/tr-how-step2-800.webp 800w, img/tr-how-step2.webp 1280w" sizes="(min-width:900px) 55vw, 100vw" alt="A customer taps their phone on the counter stand" width="1280" height="720" loading="lazy">
+     <img src="img/tr-how-step3-800.webp" srcset="img/tr-how-step3-800.webp 800w, img/tr-how-step3.webp 1280w" sizes="(min-width:900px) 55vw, 100vw" alt="A Google review page open on the customer's phone" width="1280" height="853" loading="lazy">
+    </div>
+    <div class="tabs" role="tablist" aria-label="How it works" id="tabs">
+     <button class="tab" role="tab" aria-selected="true" aria-controls="howImg" id="t0"><span class="n">01</span><b>Place it</b><p>Set it on the counter, a table or by the register — wherever customers finish their visit.</p></button>
+     <button class="tab" role="tab" aria-selected="false" aria-controls="howImg" id="t1" tabindex="-1"><span class="n">02</span><b>They tap</b><p>The customer holds their phone near it, the same motion as paying. Phones without NFC can scan the QR code.</p></button>
+     <button class="tab" role="tab" aria-selected="false" aria-controls="howImg" id="t2" tabindex="-1"><span class="n">03</span><b>They review</b><p>Your Google review page opens in their browser. They choose the stars, write a line if they like, and post.</p></button>
+    </div>
+   </div>
+   <div class="tech">
+    <div class="diagram rv">
+     <svg viewBox="0 0 520 260" role="img" aria-labelledby="dg-t">
+      <title id="dg-t">Diagram: a phone held near the TapReview chip reads the stored review link</title>
+            <rect x="40" y="70" width="150" height="120" rx="14" fill="#1A1B1E" stroke="#3A3D44"/>
+      <circle cx="115" cy="130" r="22" fill="none" stroke="#FF4D1A" stroke-width="2"/>
+      <circle cx="115" cy="130" r="6" fill="#FF4D1A"/>
+      <text x="115" y="214" fill="#A3A9B2" font-size="13" text-anchor="middle" font-family="Geist, sans-serif">TapReview chip</text>
+      <g fill="none" stroke="#FF4D1A" stroke-width="1.5"><path d="M215 100a42 42 0 0 1 0 60" opacity=".9"/><path d="M240 85a64 64 0 0 1 0 90" opacity=".6"/><path d="M265 70a86 86 0 0 1 0 120" opacity=".3"/></g>
+      <rect x="320" y="30" width="110" height="200" rx="20" fill="#1A1B1E" stroke="#5B616B"/>
+      <rect x="332" y="52" width="86" height="150" rx="6" fill="#0C0D0F"/>
+      <rect x="342" y="70" width="66" height="8" rx="4" fill="#3A3D44"/>
+      <g fill="#FF4D1A"><circle cx="350" cy="98" r="5"/><circle cx="364" cy="98" r="5"/><circle cx="378" cy="98" r="5"/><circle cx="392" cy="98" r="5"/><circle cx="406" cy="98" r="5" opacity=".35"/></g>
+      <rect x="342" y="116" width="66" height="40" rx="5" fill="none" stroke="#3A3D44"/>
+      <rect x="342" y="166" width="40" height="14" rx="7" fill="#F2F2F0"/>
+      <text x="375" y="250" fill="#A3A9B2" font-size="13" text-anchor="middle" font-family="Geist, sans-serif">Review page opens</text>
+     </svg>
+     <p>The chip stores your review link. A phone held within a few centimetres reads it and opens the page. No battery, no pairing, no Wi-Fi on the chip.</p>
+    </div>
+    <dl class="spec-t rv">
+     <div><dt>Chip</dt><dd class="mono">NTAG215 · NFC</dd></div>
+     <div><dt>Power</dt><dd>Passive — no battery, never needs charging</dd></div>
+     <div><dt>Phones</dt><dd>NFC-enabled iPhone and most modern Android phones</dd></div>
+     <div><dt>Backup</dt><dd>Printed QR code for phones without NFC</dd></div>
+     <div><dt>Connection</dt><dd>Uses the customer's own mobile data or Wi-Fi</dd></div>
+     <div><dt>Setup</dt><dd>Programmed with your review link before it ships</dd></div>
+    </dl>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" id="business" aria-labelledby="biz-h">
+  <div class="wrap">
+   <div class="head rv"><h2 id="biz-h">Built for the moment a customer is happiest.</h2><p class="lead">Reviews are easiest to get before a customer leaves. TapReview puts your review page within reach right then.</p></div>
+   <div class="ben rv">
+    <div><svg aria-hidden="true"><use href="#clock"/></svg><h3>Asks at the right time</h3><p>At the register or the table, while the experience is still fresh.</p></div>
+    <div><svg aria-hidden="true"><use href="#phone"/></svg><h3>Nothing to explain</h3><p>Customers already know the motion. Staff just point to it.</p></div>
+    <div><svg aria-hidden="true"><use href="#pin"/></svg><h3>One link per location</h3><p>Every product opens the exact review page you give us.</p></div>
+    <div><svg aria-hidden="true"><use href="#tag"/></svg><h3>Pay once</h3><p>No subscription, no monthly fee, nothing to renew.</p></div>
+   </div>
+   <div class="stats rv">
+    <div class="stat"><b>47%</b><p>of consumers won't use a business with fewer than 20 reviews.</p></div>
+    <div class="stat"><b>74%</b><p>focus on reviews written in the last three months.</p></div>
+    <div class="stat"><b>47%</b><p>of small businesses have fewer than 20 Google reviews.</p></div>
+   </div>
+   <p class="src">Source: BrightLocal, 2026, as cited on the current TapReview site.</p>
+   <div class="biz rv" aria-label="Businesses that use it"><span>Cafés</span><span>Restaurants</span><span>Salons and barbers</span><span>Retail</span><span>Hotels</span><span>Clinics</span><span>Gyms</span><span>Service desks</span></div>
+  </div>
+ </section>
+
+ <section class="band est" id="estimate" aria-labelledby="est-h">
+  <div class="wrap">
+   <div class="head rv"><div><p class="eyebrow mono">Review estimator · assumption-based projection</p><h2 id="est-h">Run the numbers for your business.</h2></div><p class="lead">Enter your own traffic and rates. The estimator multiplies them, nothing more. Taps and completed reviews are counted separately, because not everyone who taps writes a review.</p></div>
+   <div class="calc rv">
+    <form class="pan" id="calcForm" novalidate onsubmit="return false">
+     <fieldset>
+      <legend>Your business</legend>
+      <div class="fld">
+       <div class="top"><label for="c-traffic">Customers per day</label><div class="num"><input id="c-traffic" type="number" inputmode="decimal" min="0" max="100000" step="any" aria-describedby="c-traffic-h c-traffic-e"></div></div>
+       <input class="sl" type="range" id="c-traffic-r" min="0" max="1000" step="1" aria-label="Customers per day" aria-describedby="c-traffic-h">
+       <p class="help" id="c-traffic-h">Average number of customers on a day you're open. The slider goes to 1,000; type a bigger number if you need it.</p>
+       <p class="help err" id="c-traffic-e" hidden>Enter a number from 0 to 100,000.</p>
+      </div>
+      <div class="fld">
+       <span class="lbl" id="c-days-l">Days open per week</span>
+       <div class="seg" role="radiogroup" aria-labelledby="c-days-l" aria-describedby="c-days-h" id="c-days"></div>
+       <p class="help" id="c-days-h"></p>
+      </div>
+     </fieldset>
+     <fieldset>
+      <legend>Scenario assumptions</legend>
+      <div class="seg" role="radiogroup" aria-label="Scenario to edit" id="c-scn"></div>
+      <div class="fld">
+       <div class="top"><label for="c-tap">Tap rate</label><div class="num"><input id="c-tap" type="number" inputmode="decimal" min="0" max="100" step="any" aria-describedby="c-tap-h c-tap-e"><span>%</span></div></div>
+       <input class="sl" type="range" id="c-tap-r" min="0" max="10" step="0.05" aria-label="Tap rate, percent" aria-describedby="c-tap-h">
+       <p class="help" id="c-tap-h">Of all your customers, the share who tap their phone on the stand, plate or card. If you don't know it, keep the illustrative value, but treat the result as hypothetical.</p>
+       <p class="help err" id="c-tap-e" hidden>Enter a percentage from 0 to 100.</p>
+      </div>
+      <div class="fld">
+       <div class="top"><label for="c-done">Review completion rate</label><div class="num"><input id="c-done" type="number" inputmode="decimal" min="0" max="100" step="any" aria-describedby="c-done-h c-done-e"><span>%</span></div></div>
+       <input class="sl" type="range" id="c-done-r" min="0" max="100" step="1" aria-label="Review completion rate, percent" aria-describedby="c-done-h">
+       <p class="help" id="c-done-h">Of the people who tap, the share who write and submit a Google review. A tap only opens the review page. Submitting doesn't mean Google publishes it.</p>
+       <p class="help err" id="c-done-e" hidden>Enter a percentage from 0 to 100.</p>
+      </div>
+      <p class="assume" id="c-assume"></p>
+      <button type="button" class="linkb" id="c-reset">Reset all to illustrative values</button>
+     </fieldset>
+    </form>
+    <div class="pan" id="calcOut">
+     <div class="cmp-h" style="margin-top:0"><h3 id="c-scn-name">Estimated</h3><span class="chip" id="c-chip"><i></i><span></span></span></div>
+     <div class="kpi">
+      <div><span class="k-l">Expected taps</span><b id="k-taps">0</b><span class="k-u">average per month</span></div>
+      <div class="rev"><span class="k-l">Expected completed reviews</span><b id="k-rev">0</b><span class="k-u">average per month · not guaranteed</span></div>
+     </div>
+     <p class="formula mono" id="c-formula"></p>
+     <table class="per">
+      <caption class="sr">Expected taps and completed reviews per day, week and month, for the selected scenario. Values are averages.</caption>
+      <thead><tr><th scope="col">Per</th><th scope="col">Taps</th><th scope="col">Completed reviews</th></tr></thead>
+      <tbody id="c-per"></tbody>
+     </table>
+     <div class="cmp-h"><h3 id="c-cmp-h">All three scenarios</h3><div class="seg" role="radiogroup" aria-labelledby="c-cmp-h" id="c-period"></div></div>
+     <ul class="bars" id="c-bars"></ul>
+     <div class="legend" aria-hidden="true"><span><i></i>Taps</span><span class="r"><i></i>Completed reviews</span></div>
+     <p class="sr" aria-live="polite" id="c-live"></p>
+    </div>
+   </div>
+   <div class="fine rv"><strong>How to read this.</strong> These are expected values: long-run averages of the numbers you entered, which is why they can be fractions. They're arithmetic, not a forecast or a promise.
+    <ul>
+     <li>This estimator uses no tap tracking, review data or industry averages. The starting rates are illustrative examples, not measurements.</li>
+     <li>A tap opens your review page. It is not a review. Many people who tap won't finish one.</li>
+     <li>Google decides which submitted reviews are published. Some may be filtered, delayed or removed.</li>
+     <li>Real results depend on your customers, your staff, where the product sits and how people feel about their visit — things TapReview doesn't control.</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <section class="band alt" aria-labelledby="rev-h">
+  <div class="wrap">
+   <div class="head rv"><h2 id="rev-h">Reviews from real buyers only.</h2><p class="lead">We're a new store. Reviews here come only from verified buyers through Judge.me, after a real order. We can't write, buy or edit them.</p></div>
+   <div class="reviews rv">
+    <div class="empty-r"><div class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><b>No reviews yet</b><p>The first verified reviews will appear here as soon as customers post them.</p></div>
+    <ul class="promise">
+     <li><svg class="i" aria-hidden="true"><use href="#ck"/></svg><div><b>Verified buyers only</b><span>Collected by Judge.me after delivery.</span></div></li>
+     <li><svg class="i" aria-hidden="true"><use href="#ck"/></svg><div><b>Nothing edited or removed</b><span>Published as written.</span></div></li>
+     <li><svg class="i" aria-hidden="true"><use href="#ck"/></svg><div><b>Questions before you buy?</b><span>Email tapreviewbusinesshq@gmail.com.</span></div></li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" aria-labelledby="cmp-h">
+  <div class="wrap">
+   <div class="head rv"><h2 id="cmp-h">Compare the lineup.</h2><p class="lead">Same chip, same setup, same one-tap result. The difference is where it lives.</p></div>
+   <div class="tw rv"><table class="stack" id="cmp">
+    <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col"><img src="img/counter-stand-640.webp" alt="" width="72" height="72" loading="lazy">Counter Stand</th><th scope="col"><img src="img/table-plate-640.webp" alt="" width="72" height="72" loading="lazy">Table Plate</th><th scope="col"><img src="img/tap-card-640.webp" alt="" width="72" height="72" loading="lazy">Tap Card</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">Form</th><td>Upright acrylic stand</td><td>Flat plate, adhesive-backed</td><td>Slim, pocket-size card</td></tr>
+     <tr><th scope="row">Best for</th><td>Registers and reception desks</td><td>Restaurant and café tables</td><td>Handing over, or staff on the move</td></tr>
+     <tr><th scope="row">Tap + QR</th><td>Yes</td><td>Yes</td><td>Tap only</td></tr>
+     <tr><th scope="row">Price</th><td class="price">$42.99</td><td class="price">$37.99</td><td class="price">$32.99</td></tr>
+     <tr><th scope="row"><span class="sr">View</span></th><td><a href="#counter-stand">View Counter Stand</a></td><td><a href="#table-plate">View Table Plate</a></td><td><a href="#tap-card">View Tap Card</a></td></tr>
+    </tbody>
+   </table></div>
+  </div>
+ </section>
+
+ <section class="band alt" id="assure" aria-labelledby="as-h">
+  <div class="wrap">
+   <div class="head rv"><h2 id="as-h">Buy with confidence.</h2><p class="lead">The details, before you check out.</p></div>
+   <div class="assure rv">
+    <div><svg aria-hidden="true"><use href="#truck"/></svg><h3>Free US shipping</h3><p>Standard delivery in 5–10 business days. Express is $15. International rates at checkout.</p></div>
+    <div><svg aria-hidden="true"><use href="#prog"/></svg><h3>We confirm your link</h3><p>Nothing ships until your review link is confirmed, so it's programmed to the right page.</p></div>
+    <div><svg aria-hidden="true"><use href="#ret"/></svg><h3>Covered if it doesn't work</h3><p>Damaged, wrong, or doesn't open your page? Tell us within 7 days for a replacement or refund.</p></div>
+    <div><svg aria-hidden="true"><use href="#lock"/></svg><h3>Secure checkout</h3><p>Payments are handled by Shopify's checkout. Unopened products can be returned within 14 days.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-g">
+   <div class="rv"><h2 id="faq-h">Questions, answered plainly.</h2><p class="lead">Something else? Email tapreviewbusinesshq@gmail.com.</p></div>
+   <div id="faqList"></div>
+  </div>
+ </section>
+
+ <section class="band final" aria-labelledby="fin-h">
+  <div class="bg-rings" aria-hidden="true"><span style="width:600px;height:600px;left:-300px;top:-300px"></span><span style="width:1000px;height:1000px;left:-500px;top:-500px"></span><span style="width:1400px;height:1400px;left:-700px;top:-700px"></span></div>
+  <div class="wrap" style="position:relative">
+   <h2 id="fin-h">Make the next great visit count.</h2>
+   <p class="lead">Programmed before it ships. One-time purchase. Free US standard shipping.</p>
+   <div class="ctas"><a class="btn b-white" href="#lineup">Explore TapReview <svg class="i arr" aria-hidden="true"><use href="#arr"/></svg></a></div>
+  </div>
+ </section>
 </div>
 
 <div id="v-product" hidden></div>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="fg">
-      <div><a class="logo" href="#home"><span class="mark"><svg><use href="#nfc"/></svg></span>TapReview</a><p style="margin-top:12px;max-width:36ch">NFC review cards and stands that help small businesses collect Google reviews.</p></div>
-      <div><h4>Shop</h4><ul><li><a href="#tap-card">Tap Card</a></li><li><a href="#counter-stand">Counter Stand</a></li><li><a href="#table-plate">Table Plate</a></li><li><a href="#shop">Bundles</a></li></ul></div>
-      <div><h4>Help</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#how">How it works</a></li><li><a href="https://nis1yv-dw.myshopify.com/pages/contact">Contact</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="https://nis1yv-dw.myshopify.com/pages/about-tapreview">About</a></li><li><a href="https://nis1yv-dw.myshopify.com/pages/reviews">Reviews</a></li><li><a href="https://nis1yv-dw.myshopify.com/policies/refund-policy">Returns</a></li></ul></div>
-    </div>
-    <div class="legal"><span>© 2026 TapReview</span><span>Support: tapreviewbusinesshq@gmail.com</span></div>
+ <div class="wrap">
+  <div class="fg">
+   <div><a class="logo" href="#home"><svg aria-hidden="true"><use href="#mark"/></svg>TapReview</a><p style="margin-top:14px;max-width:34ch">NFC review stands, plates and cards for businesses that earn their reviews in person.</p></div>
+   <div><h2 class="fh">Products</h2><ul><li><a href="#counter-stand">Counter Stand</a></li><li><a href="#table-plate">Table Plate</a></li><li><a href="#tap-card">Tap Card</a></li><li><a href="#counter-starter">Bundles</a></li></ul></div>
+   <div><h2 class="fh">Support</h2><ul><li><a href="#faq">FAQ</a></li><li><a href="https://nis1yv-dw.myshopify.com/policies/shipping-policy">Shipping</a></li><li><a href="https://nis1yv-dw.myshopify.com/policies/refund-policy">Returns</a></li><li><a href="https://nis1yv-dw.myshopify.com/pages/contact">Contact</a></li></ul></div>
+   <div><h2 class="fh">Company</h2><ul><li><a href="https://nis1yv-dw.myshopify.com/pages/about-tapreview">About</a></li><li><a href="https://nis1yv-dw.myshopify.com/pages/reviews">Reviews</a></li><li><a href="https://nis1yv-dw.myshopify.com/policies/privacy-policy">Privacy</a></li></ul></div>
   </div>
+  <div class="legal"><span>© 2026 TapReview</span><span>Google is a trademark of Google LLC. TapReview is not affiliated with Google.</span></div>
+ </div>
 </footer>
-<div class="demo-note">Design demo of the TapReview redesign. Product images are the store's own renders.</div>
+<p class="demo">Design prototype of the TapReview storefront. Product images are the store's own renders.</p>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="cart" aria-label="Cart" aria-hidden="true">
-  <div class="dh"><h2>Your cart</h2><button class="ib" data-close aria-label="Close cart"><svg class="i"><use href="#x"/></svg></button></div>
-  <div class="db" id="lines"></div>
-  <div class="df" id="cartFoot"></div>
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-h" aria-hidden="true">
+ <div class="dh"><h2 id="cart-h">Your cart</h2><button class="ib" data-close aria-label="Close cart"><svg class="i" aria-hidden="true"><use href="#x"/></svg></button></div>
+ <div class="db" id="lines"></div><div class="df" id="cartFoot"></div>
 </aside>
-<aside class="drawer left" id="menu" aria-label="Menu" aria-hidden="true">
-  <div class="dh"><a class="logo" href="#home"><span class="mark"><svg><use href="#nfc"/></svg></span>TapReview</a><button class="ib" data-close aria-label="Close menu"><svg class="i"><use href="#x"/></svg></button></div>
-  <nav class="db mnav" aria-label="Mobile"><a href="#shop">Shop all</a><a href="#how">How it works</a><a href="#business">For businesses</a><a href="#faq">FAQ</a><a href="https://nis1yv-dw.myshopify.com/pages/contact">Contact</a></nav>
+<aside class="drawer left" id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+ <div class="dh"><a class="logo" href="#home"><svg aria-hidden="true"><use href="#mark"/></svg>TapReview</a><button class="ib" data-close aria-label="Close menu"><svg class="i" aria-hidden="true"><use href="#x"/></svg></button></div>
+ <nav class="db mnav" aria-label="Mobile"><a href="#lineup">Products</a><a href="#how">How it works</a><a href="#business">For business</a><a href="#assure">Shipping and returns</a><a href="#faq">FAQ</a></nav>
 </aside>
-<dialog id="vid"><video id="video" src="demo.mp4" controls playsinline preload="none" poster="img/tr-how-step2.webp"></video><div class="vcap"><span>Illustrated demo of the tap flow (product renders).</span><button class="btn b-line" style="min-height:40px;padding:8px 16px" data-vclose>Close</button></div></dialog>
-<dialog id="co"><div class="msg"><h2>Checkout happens on Shopify</h2><p>This is a design demo, so the cart stops here. In the live theme this button opens Shopify's secure checkout.</p><button class="btn b-ink" data-coclose>Back to the store</button></div></dialog>
+<dialog id="co" aria-labelledby="co-h"><div class="msg"><h2 id="co-h">Checkout opens on Shopify</h2><p>This prototype stops here. On the live store this button hands the cart to Shopify's secure checkout, with your review link attached to each item.</p><button class="btn b-ink" data-coclose>Keep browsing</button></div></dialog>
+<div class="buybar" id="buybar" inert></div>
 
+<script type="application/ld+json" id="ld-org">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"TapReview","url":"https://nis1yv-dw.myshopify.com/","email":"tapreviewbusinesshq@gmail.com"},{"@type":"WebSite","name":"TapReview","url":"https://nis1yv-dw.myshopify.com/"}]}</script>
+<script type="application/ld+json" id="ld-page"></script>
 <script>
 {
 const P=[
- {id:'counter-stand',name:'Counter Stand',price:42.99,img:'counter-stand',kind:'single',tag:'Most popular',best:'For the counter, right where customers pay.',
-  lede:'An upright acrylic stand for your counter or reception desk. Customers tap it with their phone, or scan the QR code, and your Google review page opens.',
-  inc:['1 × TapReview Counter Stand, programmed with your Google review link'],gal:['counter-stand','tr-how-step2','tr-how-step1']},
- {id:'tap-card',name:'Tap Card',price:32.99,img:'tap-card',kind:'single',best:'Hand it to customers, or keep it at the register.',
-  lede:'A slim, pocket-size card. Keep it at the register or hand it over after a visit, and one tap opens your Google review page.',
-  inc:['1 × TapReview Tap Card, programmed with your Google review link'],gal:['tap-card','tr-how-step3']},
- {id:'table-plate',name:'Table Plate',price:37.99,img:'table-plate',kind:'single',best:'On tables, where guests tap from their seat.',
-  lede:'A flat, adhesive-backed plate for restaurant tables, café counters and service stations. Guests tap it without getting up.',
-  inc:['1 × TapReview Table Plate (white, adhesive-backed), programmed with your Google review link'],gal:['table-plate','tr-how-step1']},
- {id:'counter-starter',name:'Counter Starter',price:69.99,img:'counter-starter',kind:'bundle',best:'Counter Stand plus a Tap Card.',
-  lede:'The stand stays at the register. The card goes where the stand can’t: a table, a service desk or the door.',
-  inc:['1 × TapReview Counter Stand','1 × TapReview Tap Card','Both programmed with your Google review link'],gal:['counter-starter','tr-how-step2']},
- {id:'two-card-pack',name:'Two-Card Pack',price:59.99,img:'two-card-pack',kind:'bundle',best:'One for the register, one on the go.',
-  lede:'One card lives at the register. The other goes wherever the next happy customer is: the door, the service counter, or out on a job.',
-  inc:['2 × TapReview Tap Cards','Both programmed with the same review link'],gal:['two-card-pack','tr-how-step3']},
- {id:'three-pack',name:'Multi-Location 3-Pack',price:89.99,img:'three-pack',kind:'bundle',best:'Three cards for three locations.',
-  lede:'Each location has its own Google review page. Each card can be programmed to a different location, so customers always land on the right page.',
-  inc:['3 × TapReview Tap Cards','Each card can use a different location’s review link'],gal:['three-pack','tr-how-step2']}];
+ {id:'counter-stand',name:'Counter Stand',full:'TapReview Counter Stand',price:42.99,img:'counter-stand',kind:'one',use:'For registers and reception desks.',
+  sum:'An upright acrylic stand for the spot where customers pay. They tap it, or scan the QR code, and your Google review page opens.',
+  gal:[['counter-stand','Counter Stand, front view'],['scene-stand','Counter Stand on a café counter'],['tr-how-step2','A customer tapping the Counter Stand'],['tr-how-step3','The review page that opens on the phone']],
+  box:['1 × TapReview Counter Stand','Programmed with your Google review link'],specs:[['Form','Upright acrylic stand'],['Tap + QR','Yes'],['Chip','NTAG215 NFC']]},
+ {id:'table-plate',name:'Table Plate',full:'TapReview Table Plate',price:37.99,img:'table-plate',kind:'one',use:'For restaurant and café tables.',
+  sum:'A flat, adhesive-backed plate for tables and service stations. Guests tap it from their seat — no one has to get up.',
+  gal:[['table-plate','Table Plate, top view'],['scene-plate','Table Plate on a restaurant table'],['tr-how-step3','The review page that opens on the phone']],
+  box:['1 × TapReview Table Plate (white, adhesive-backed)','Programmed with your Google review link'],specs:[['Form','Flat plate, adhesive-backed'],['Tap + QR','Yes'],['Chip','NTAG215 NFC']]},
+ {id:'tap-card',name:'Tap Card',full:'TapReview Tap Card',price:32.99,img:'tap-card',kind:'one',use:'For handing over, or staff on the move.',
+  sum:'A slim, pocket-size card. Keep it at the register or hand it over after a visit — one tap opens your Google review page.',
+  gal:[['tap-card','Tap Card'],['two-card-pack','Tap Cards from another angle'],['tr-how-step3','The review page that opens on the phone']],
+  box:['1 × TapReview Tap Card','Programmed with your Google review link'],specs:[['Form','Pocket-size card'],['Tap + QR','Tap only'],['Chip','NTAG215 NFC']]},
+ {id:'counter-starter',name:'Counter Starter',full:'TapReview Counter Starter',price:69.99,img:'counter-starter',kind:'pack',use:'Counter Stand + Tap Card',
+  sum:'The stand stays at the register. The card goes where the stand can’t: a table, a service desk or the door.',
+  gal:[['counter-starter','Counter Stand and Tap Card'],['scene-stand','Counter Stand on a café counter'],['tr-how-step2','A customer tapping the Counter Stand']],
+  box:['1 × TapReview Counter Stand','1 × TapReview Tap Card','Both programmed with your Google review link'],specs:[['Includes','Counter Stand + Tap Card'],['Chip','NTAG215 NFC']]},
+ {id:'two-card-pack',name:'Two-Card Pack',full:'TapReview Two-Card Pack',price:59.99,img:'two-card-pack',kind:'pack',use:'2 × Tap Card',
+  sum:'One card lives at the register. The other goes wherever the next happy customer is.',
+  gal:[['two-card-pack','Two Tap Cards'],['tap-card','Tap Card'],['tr-how-step3','The review page that opens on the phone']],
+  box:['2 × TapReview Tap Card','Both programmed with the same review link'],specs:[['Includes','2 Tap Cards'],['Chip','NTAG215 NFC']]},
+ {id:'three-pack',name:'Multi-Location 3-Pack',full:'TapReview Multi-Location 3-Pack',price:89.99,img:'three-pack',kind:'pack',use:'3 × Tap Card, one per location',multi:true,
+  sum:'Each location has its own Google review page. Each card can be programmed to a different one, so customers always land on the right page.',
+  gal:[['three-pack','Three Tap Cards'],['tap-card','Tap Card'],['tr-how-step3','The review page that opens on the phone']],
+  box:['3 × TapReview Tap Card','Each can open a different location’s review page'],specs:[['Includes','3 Tap Cards'],['Chip','NTAG215 NFC']]}];
 const FAQ=[
- ['Does it work with iPhone and Android?','Yes. It works with NFC-enabled iPhones and most modern Android phones: the customer taps the back of their phone on it. Every product also has a QR code for phones without NFC.'],
- ['Do my customers need an app?','No. Nothing to install for your customers or for you. The tap opens your review page in the phone’s browser.'],
- ['How do I connect my Google review page?','Paste your Google review link and business name on the product page when you order. We program the product with that link and test it before it ships. You can find the link in your Google Business Profile under “Ask for reviews”.'],
- ['Is there a monthly fee?','No. It’s a one-time purchase with no subscription.'],
- ['Does it need Wi-Fi or a battery?','No. The NTAG215 chip is passive. The customer’s phone uses its own mobile data or Wi-Fi to open the page.'],
- ['I have more than one location. What should I order?','Each product opens one review link. The Multi-Location 3-Pack lets you program each card to a different location.'],
- ['How do I contact support?','Email tapreviewbusinesshq@gmail.com and a real person will reply.']];
-const $=s=>document.querySelector(s),money=n=>'$'+n.toFixed(2),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const im=n=>'img/'+n+'.webp';
-const card=p=>`<article class="card">${p.tag?`<span class="tag">${p.tag}</span>`:''}<div class="pic"><img src="${im(p.img)}" alt="TapReview ${p.name}" loading="lazy" width="600" height="600"></div><div class="cb"><h3><a href="#${p.id}">${p.name}</a></h3><p class="best">${p.best}</p><div class="cf"><span class="price">${money(p.price)}</span><a class="btn b-ink" href="#${p.id}">Choose</a></div></div></article>`;
-$('#homeGrid').innerHTML=P.filter(p=>p.kind==='single').map(card).join('');
-$('#bundlePills').innerHTML=P.filter(p=>p.kind==='bundle').map(p=>`<a class="pill" href="#${p.id}"><span class="th"><img src="${im(p.img)}" alt="" loading="lazy"></span>${p.name} <span>${money(p.price)}</span></a>`).join('');
-$('#faqList').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>${a}</p></details>`).join('');
-let filter='all';
-const FL=[['all','All products'],['single','Singles'],['bundle','Bundles']];
-const drawShop=()=>{$('#filters').innerHTML=FL.map(([k,l])=>`<button class="chip" style="cursor:pointer;min-height:44px${k===filter?';background:var(--ink);color:var(--bg);border-color:var(--ink)':''}" aria-pressed="${k===filter}" data-f="${k}">${l}</button>`).join('');
- $('#shopGrid').innerHTML=P.filter(p=>filter==='all'||p.kind===filter).map(card).join('')};
-$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;drawShop()}});
+ ['Does it work with iPhone and Android?','Yes — NFC-enabled iPhones and most modern Android phones. The customer holds the top or back of the phone near the product. The stand and plate also carry a QR code for phones without NFC.'],
+ ['Do customers need an app?','No. Nothing to install for your customers or for you. The review page opens in the phone’s browser.'],
+ ['How do I give you my review link?','Paste it with your business name on the product page. You can also check out without it — we’ll email you, and nothing ships until your link is confirmed. To find it: in Google Maps, open your listing and tap Share → Copy link, or in Google Business Profile choose “Ask for reviews”.'],
+ ['Is there a monthly fee?','No. It’s a one-time purchase.'],
+ ['Does it need Wi-Fi or a battery?','No. The NTAG215 chip is passive. The customer’s phone uses its own connection to open the page.'],
+ ['How long does shipping take?','Orders are programmed and shipped the next business day after your link is confirmed. US standard delivery is free and usually takes 5–10 business days. Express is $15. International shipping is calculated at checkout.'],
+ ['What if it doesn’t work?','If it arrives damaged, is the wrong product, or doesn’t open your review page, contact us within 7 days of delivery with a photo and your order number for a replacement or refund.'],
+ ['Can I return it if I change my mind?','Within 14 days of delivery, if it’s unopened, unused and in its original packaging. Products already programmed and used can’t be refunded unless they don’t work.']];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+n.toFixed(2),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const src=n=>/^tr-how/.test(n)?`img/${n}-800.webp`:/^scene/.test(n)?`img/${n}.webp`:`img/${n}-640.webp`;
+const srcset=n=>/^tr-how/.test(n)?`img/${n}-800.webp 800w, img/${n}.webp 1280w`:/^scene/.test(n)?`img/${n}.webp 560w`:`img/${n}-640.webp 640w, img/${n}.webp 1200w`;
+
+/* home */
+$('#lineupGrid').innerHTML=P.filter(p=>p.kind==='one').map(p=>`<article class="prod rv">${p.badge?`<span class="badge">${p.badge}</span>`:''}<div class="stagei"><img src="${src(p.img)}" srcset="${srcset(p.img)}" sizes="(min-width:960px) 33vw, (min-width:620px) 50vw, 100vw" alt="${p.full}" width="640" height="640" loading="lazy"></div><div class="pb"><h3><a href="#${p.id}">${p.name}</a></h3><p class="use">${p.use}</p><div class="pf"><span class="price">${money(p.price)}</span><a class="btn" href="#${p.id}" aria-label="Choose ${p.name}">Choose</a></div></div></article>`).join('');
+$('#packs').insertAdjacentHTML('beforeend',P.filter(p=>p.kind==='pack').map(p=>`<a class="pack" href="#${p.id}"><span class="th"><img src="${src(p.img)}" alt="" width="56" height="56" loading="lazy"></span><span><b>${p.name}</b><span>${p.use}</span><em>${money(p.price)}</em></span></a>`).join(''));
+$('#faqList').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}<span class="pm" aria-hidden="true"></span></summary><p class="a">${a}</p></details>`).join('');
+$$('table.stack').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent.trim());[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>{if(c.tagName==='TD')c.dataset.l=h[i]}))});
+
+/* how-it-works tabs (roving tabindex, arrow keys) */
+const tabs=$$('.tab'),himgs=$$('#howImg img');
+const sel=i=>{tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});himgs.forEach((m,k)=>m.classList.toggle('on',k===i))};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(i));t.addEventListener('keydown',e=>{const d=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();const n=(i+d+tabs.length)%tabs.length;sel(n);tabs[n].focus()}})});
 
 /* cart */
-let cart=[];try{cart=JSON.parse(localStorage.getItem('tr-cart')||'[]')}catch(e){}
-const save=()=>{try{localStorage.setItem('tr-cart',JSON.stringify(cart))}catch(e){}};
-const drawCart=()=>{const n=cart.reduce((a,l)=>a+l.q,0),c=$('#count');c.textContent=n;c.hidden=!n;
- $('#cartBtn').setAttribute('aria-label',`Open cart, ${n} item${n===1?'':'s'}`);
- if(!cart.length){$('#lines').innerHTML=`<div class="empty"><svg><use href="#ic-cart"/></svg><p>Your cart is empty.</p></div>`;$('#cartFoot').innerHTML=`<a class="btn b-ink wide" href="#shop" data-close>Browse products</a>`;return}
- $('#lines').innerHTML=cart.map((l,i)=>{const p=P.find(x=>x.id===l.id);return `<div class="line"><img src="${im(p.img)}" alt=""><div><b>${p.name}</b><small>${esc(l.biz)}</small><small>${esc(l.link)}</small><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Decrease quantity">−</button><output>${l.q}</output><button data-q="${i}" data-d="1" aria-label="Increase quantity">+</button></div></div><div style="text-align:right"><b>${money(p.price*l.q)}</b><button class="rm" data-rm="${i}">Remove</button></div></div>`}).join('');
+let cart=[];try{cart=JSON.parse(localStorage.getItem('tr2-cart')||'[]').filter(l=>P.some(p=>p.id===l.id))}catch(e){}
+const save=()=>{try{localStorage.setItem('tr2-cart',JSON.stringify(cart))}catch(e){}};
+const drawCart=()=>{const n=cart.reduce((a,l)=>a+l.q,0),c=$('#count');c.textContent=n;c.hidden=!n;$('#cartBtn').setAttribute('aria-label',`Cart, ${n} item${n===1?'':'s'}`);
+ if(!cart.length){$('#lines').innerHTML='<p class="empty">Your cart is empty.</p>';$('#cartFoot').innerHTML='<a class="btn b-ink wide" href="#lineup">Explore products</a>';return}
+ $('#lines').innerHTML=cart.map((l,i)=>{const p=P.find(x=>x.id===l.id);return `<div class="line"><img src="${src(p.img)}" alt="" width="76" height="76"><div><b>${p.full}</b>${l.biz?`<small>${esc(l.biz)}</small>`:''}<small>${l.link?esc(l.link):'Review link: send after checkout'}</small><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Decrease quantity of ${p.name}">−</button><output aria-live="polite">${l.q}</output><button data-q="${i}" data-d="1" aria-label="Increase quantity of ${p.name}">+</button></div></div><div style="text-align:right"><b>${money(p.price*l.q)}</b><button class="rm" data-rm="${i}">Remove</button></div></div>`}).join('');
  const sub=cart.reduce((a,l)=>a+P.find(x=>x.id===l.id).price*l.q,0);
- $('#cartFoot').innerHTML=`<div class="tot"><span>Subtotal</span><span>${money(sub)}</span></div><p class="note">Free standard US shipping. Taxes calculated at checkout.</p><button class="btn b-blue wide" id="checkout">Checkout</button>`};
-$('#lines').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
- if(q){const l=cart[+q.dataset.q];l.q=Math.max(1,Math.min(20,l.q+ +q.dataset.d))}
- if(r)cart.splice(+r.dataset.rm,1);
- if(q||r){save();drawCart()}});
-$('#cartFoot').addEventListener('click',e=>{if(e.target.id==='checkout')$('#co').showModal()});
-$('[data-coclose]').addEventListener('click',()=>{$('#co').close();closeAll()});
+ $('#cartFoot').innerHTML=`<div class="tot"><span>Subtotal</span><span>${money(sub)}</span></div><p class="note">Free US standard shipping. Taxes and other shipping options at checkout.</p><button class="btn b-ink wide" id="checkout"><svg class="i" aria-hidden="true"><use href="#lock"/></svg>Check out</button>`};
+$('#lines').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');if(q){const l=cart[+q.dataset.q];l.q=Math.max(1,Math.min(20,l.q+ +q.dataset.d))}if(r){cart.splice(+r.dataset.rm,1)}if(q||r){save();drawCart();if(r)($('#lines button')||$('#cart [data-close]')).focus()}});
+$('#cartFoot').addEventListener('click',e=>{if(e.target.closest('#checkout'))$('#co').showModal()});
+$('[data-coclose]').addEventListener('click',()=>$('#co').close());
 
-/* drawers */
-let lastFocus=null;
-const open=id=>{lastFocus=document.activeElement;const d=$('#'+id);d.classList.add('on');d.setAttribute('aria-hidden','false');$('#scrim').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>d.querySelector('button,a').focus(),60)};
-const closeAll=()=>{document.querySelectorAll('.drawer.on').forEach(d=>{d.classList.remove('on');d.setAttribute('aria-hidden','true')});$('#scrim').classList.remove('on');document.body.style.overflow='';if(lastFocus)lastFocus.focus({preventScroll:true})};
+/* drawers with focus trap */
+let opener=null,openD=null;
+const focusables=d=>[...d.querySelectorAll('a[href],button:not([disabled]),input')].filter(x=>x.offsetParent!==null);
+const open=id=>{opener=document.activeElement;openD=$('#'+id);openD.classList.add('on');openD.setAttribute('aria-hidden','false');$('#scrim').classList.add('on');document.body.style.overflow='hidden';if(id==='menu')$('#menuBtn').setAttribute('aria-expanded','true');setTimeout(()=>focusables(openD)[0]?.focus(),50)};
+const close=(restore=true)=>{if(!openD)return;openD.classList.remove('on');openD.setAttribute('aria-hidden','true');$('#scrim').classList.remove('on');document.body.style.overflow='';$('#menuBtn').setAttribute('aria-expanded','false');openD=null;if(restore&&opener)opener.focus({preventScroll:true})};
+document.addEventListener('keydown',e=>{if(!openD)return;if(e.key==='Escape')close();if(e.key==='Tab'){const f=focusables(openD);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 $('#cartBtn').addEventListener('click',()=>{drawCart();open('cart')});
 $('#menuBtn').addEventListener('click',()=>open('menu'));
-$('#scrim').addEventListener('click',closeAll);
-document.querySelectorAll('.drawer').forEach(d=>d.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.closest('a[href^="#"]'))closeAll()}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$('#scrim').addEventListener('click',()=>close());
+$$('.drawer').forEach(d=>d.addEventListener('click',e=>{if(e.target.closest('[data-close]'))close();else if(e.target.closest('a[href^="#"]'))close(false)}));
 
-/* video */
-const vd=$('#vid'),vv=$('#video');
-document.addEventListener('click',e=>{if(e.target.closest('[data-video]')){vd.showModal();vv.play().catch(()=>{})}});
-$('[data-vclose]').addEventListener('click',()=>vd.close());
-vd.addEventListener('close',()=>vv.pause());
-vd.addEventListener('click',e=>{if(e.target===vd)vd.close()});
-
+/* header tone + reveal */
+const hdr=$('#hdr');let tick=false;
+const onScroll=()=>{tick=false;const h=$('#v-home:not([hidden]) .hero');hdr.className=h&&h.getBoundingClientRect().bottom>64?'dark':'solid';
+ const a=$('#v-product:not([hidden]) #add'),bb=$('#buybar');const on=!!a&&a.getBoundingClientRect().bottom<0;if(bb.classList.contains('on')!==on){bb.classList.toggle('on',on);bb.inert=!on}};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+const watchHero=onScroll;
+const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const reveal=()=>$$('.rv:not(.in)').forEach(el=>rvIO.observe(el));
 
 /* product page */
+const valid=v=>{try{const u=new URL(v);return u.protocol==='https:'&&/\./.test(u.hostname)}catch(e){return false}};
 const drawProduct=p=>{
- const others=P.filter(x=>x.id!==p.id&&x.kind==='single').slice(0,3);
- $('#v-product').innerHTML=`<div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="#home">Home</a><span aria-hidden="true">/</span><a href="#shop">Shop</a><span aria-hidden="true">/</span><span aria-current="page">${p.name}</span></nav>
- <div class="pp"><div><div class="gal-main"><img id="gm" src="${im(p.gal[0])}" alt="TapReview ${p.name}" width="1200" height="1200"></div>
- <div class="thumbs" role="group" aria-label="Product images">${p.gal.map((g,i)=>`<button aria-pressed="${!i}" data-g="${g}" aria-label="Show image ${i+1}"><img src="${im(g)}" alt=""></button>`).join('')}</div></div>
- <div class="pi"><h1>TapReview ${p.name}</h1><p class="lede">${p.lede}</p>
- <div class="pr"><span class="price">${money(p.price)}</span><small>One-time purchase</small></div>
+ const rel=P.filter(x=>x.id!==p.id&&x.kind==='one').slice(0,2).concat(P.filter(x=>x.id!==p.id&&x.kind==='pack').slice(0,1));
+ $('#v-product').innerHTML=`<div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="#home">Home</a><span aria-hidden="true">/</span><a href="#lineup">Products</a><span aria-hidden="true">/</span><span aria-current="page">${p.name}</span></nav>
+ <div class="pdp"><div class="gal"><div class="slides" id="slides" tabindex="0" aria-label="${p.name} images" aria-roledescription="carousel">${p.gal.map(([g,a],i)=>`<figure aria-label="Image ${i+1} of ${p.gal.length}"><img src="${src(g)}" srcset="${srcset(g)}" sizes="(min-width:900px) 55vw, 100vw" alt="${a}" width="1200" height="1200" ${i?'loading="lazy"':'fetchpriority="high"'}></figure>`).join('')}</div>
+ <div class="gnav"><div class="thumbs">${p.gal.map(([g,a],i)=>`<button data-i="${i}" aria-label="Show image ${i+1}: ${a}" ${i?'':'aria-current="true"'}><img src="${src(g)}" alt="" width="64" height="64" loading="lazy"></button>`).join('')}</div><div class="arrows"><button class="ib" data-step="-1" aria-label="Previous image"><svg class="i" aria-hidden="true"><use href="#larr"/></svg></button><button class="ib" data-step="1" aria-label="Next image"><svg class="i" aria-hidden="true"><use href="#arr"/></svg></button></div></div></div>
+ <div class="pi"><h1>${p.full}</h1><p class="sum">${p.sum}</p>
+ <div class="pr"><span class="price">${money(p.price)}</span><small>One-time purchase · Free US standard shipping</small></div>
+ <div class="chips"><span><svg aria-hidden="true"><use href="#ck"/></svg>iPhone and Android</span><span><svg aria-hidden="true"><use href="#ck"/></svg>No app</span><span><svg aria-hidden="true"><use href="#ck"/></svg>No battery</span></div>
  <form class="buy" novalidate>
-  <div><label for="biz">Business name</label><input type="text" id="biz" autocomplete="organization" placeholder="e.g. Maison Café" aria-describedby="biz-e"><p class="err" id="biz-e">Enter your business name.</p></div>
-  <div><label for="link">Google review link</label><input type="url" id="link" inputmode="url" placeholder="https://g.page/r/…/review" aria-describedby="link-h link-e"><span class="hint" id="link-h">Find it in your Google Business Profile under “Ask for reviews”. We program it before shipping.</span><p class="err" id="link-e">Paste a full link that starts with https://</p></div>
-  <div class="qtyrow"><div class="qty"><button type="button" data-pq="-1" aria-label="Decrease quantity">−</button><output id="pq">1</output><button type="button" data-pq="1" aria-label="Increase quantity">+</button></div><button class="btn b-blue" type="submit">Add to cart<span class="ptw">&nbsp;· <span id="pt">${money(p.price)}</span></span></button></div>
+  <fieldset><legend>Your review page <small>— optional now</small></legend>
+   <div><label for="biz">Business name</label><input type="text" id="biz" maxlength="45" autocomplete="organization"></div>
+   <div><label for="link">Google review link</label><input type="url" id="link" maxlength="250" inputmode="url" placeholder="https://" aria-describedby="link-h link-e"><span class="hint" id="link-h">${p.multi?'Enter your first location here; we’ll email you for the other two.':'Not handy? Check out without it and we’ll email you. Nothing ships until it’s confirmed.'}</span><span class="err" id="link-e">Paste a full link starting with https://</span></div>
+   <details class="find"><summary>Where do I find my review link?<span class="pm" aria-hidden="true"></span></summary><ol><li>Open Google Maps and find your business.</li><li>Tap Share, then Copy link.</li><li>Or in Google Business Profile, choose “Ask for reviews”.</li></ol></details>
+  </fieldset>
+  <div class="row"><div class="qty"><button type="button" data-pq="-1" aria-label="Decrease quantity">−</button><output id="pq" aria-live="polite">1</output><button type="button" data-pq="1" aria-label="Increase quantity">+</button></div><button class="btn b-ink" type="submit" id="add">Add to cart<span class="ptw"> — <span id="pt">${money(p.price)}</span></span></button></div>
  </form>
- <p class="ship"><svg class="i"><use href="#truck"/></svg><span><b style="color:var(--ink)">Free standard US shipping.</b> Programmed, tested and delivered in 5 to 10 business days. Express and international shipping at checkout.</span></p>
- <div class="inc"><h3>What's in the box</h3><ul>${p.inc.map(i=>`<li>${i}</li>`).join('')}</ul></div>
- <details><summary>How it works<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Place it where customers finish their visit. They tap their phone on it, or scan the QR code, and your Google review page opens. No app needed.</p></details>
- <details><summary>Compatibility<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Works with NFC-enabled iPhones and most modern Android phones. The NTAG215 chip needs no battery or Wi-Fi; the phone uses its own connection to open the page.</p></details>
- <details><summary>Returns and support<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Questions about your order? Email tapreviewbusinesshq@gmail.com. See the store's refund policy for returns.</p></details>
+ <ul class="info">
+  <li><svg aria-hidden="true"><use href="#truck"/></svg><span><b>Free US standard shipping.</b> Ships the next business day after your link is confirmed; usually 5–10 business days. Express $15.</span></li>
+  <li><svg aria-hidden="true"><use href="#prog"/></svg><span><b>Programmed for you.</b> We program it to your link and check it before it ships.</span></li>
+  <li><svg aria-hidden="true"><use href="#ret"/></svg><span><b>Covered if it doesn't work.</b> Replacement or refund within 7 days of delivery. Unopened returns within 14 days.</span></li>
+ </ul>
+ <details><summary>In the box<span class="pm" aria-hidden="true"></span></summary><div class="a"><ul style="margin:0;padding-left:20px">${p.box.map(b=>`<li>${b}</li>`).join('')}</ul></div></details>
+ <details><summary>Specifications<span class="pm" aria-hidden="true"></span></summary><div class="a"><dl class="spec-t">${p.specs.concat([['Phones','NFC iPhone and most modern Android'],['Power','Passive, no battery']]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></details>
+ <details><summary>Shipping and returns<span class="pm" aria-hidden="true"></span></summary><div class="a">International shipping is available at checkout and is charged at the actual rate. Change of mind: contact us within 14 days of delivery; unopened, unused products in original packaging can be returned. Return shipping is paid by the customer unless the product arrived damaged, wrong, or doesn't work.</div></details>
  </div></div></div>
- <section class="band alt"><div class="wrap"><div class="head"><h2>Pairs well with</h2></div><div class="grid">${others.map(card).join('')}</div></div></section>`;
- let q=1;const f=$('#v-product form');
- $('#v-product .thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;$('#gm').src=im(b.dataset.g);$('#gm').alt=b.dataset.g.startsWith('tr-')?'TapReview in use in a café':'TapReview '+p.name;
-  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ <section class="band alt" aria-labelledby="rel-h"><div class="wrap"><div class="head"><h2 id="rel-h">Complete the setup.</h2></div><div class="lineup">${rel.map(x=>`<article class="prod"><div class="stagei"><img src="${src(x.img)}" alt="${x.full}" width="640" height="640" loading="lazy"></div><div class="pb"><h3><a href="#${x.id}">${x.name}</a></h3><p class="use">${x.use}</p><div class="pf"><span class="price">${money(x.price)}</span><a class="btn" href="#${x.id}" aria-label="Choose ${x.name}">Choose</a></div></div></article>`).join('')}</div></div></section>`;
+ $('#buybar').innerHTML=`<div><b>${p.name}</b>${money(p.price)} · Free US shipping</div><button class="btn b-ink" id="bbAdd">Add to cart</button>`;
+ const sl=$('#slides'),tb=$$('.thumbs button');let q=1;
+ const go=i=>{i=Math.max(0,Math.min(p.gal.length-1,i));sl.scrollTo({left:i*sl.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+ const cur=()=>Math.round(sl.scrollLeft/sl.clientWidth);
+ sl.addEventListener('scroll',()=>{const i=cur();tb.forEach((b,k)=>b.toggleAttribute('aria-current',k===i))},{passive:true});
+ sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+ $('.thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)});
+ $('.arrows').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b)go(cur()+ +b.dataset.step)});
+ const f=$('form.buy'),ln=$('#link');
  f.addEventListener('click',e=>{const b=e.target.closest('[data-pq]');if(b){q=Math.max(1,Math.min(20,q+ +b.dataset.pq));$('#pq').textContent=q;$('#pt').textContent=money(p.price*q)}});
- const check=(el,ok)=>{el.setAttribute('aria-invalid',!ok);$('#'+el.id+'-e').classList.toggle('on',!ok);return ok};
- f.addEventListener('submit',e=>{e.preventDefault();const bz=$('#biz'),ln=$('#link');
-  const a=check(bz,bz.value.trim().length>1),b=check(ln,/^https:\/\/\S+\.\S+/.test(ln.value.trim()));
-  if(!a){bz.focus();return} if(!b){ln.focus();return}
-  const ex=cart.find(l=>l.id===p.id&&l.link===ln.value.trim()&&l.biz===bz.value.trim());
-  if(ex)ex.q=Math.min(20,ex.q+q);else cart.push({id:p.id,q,biz:bz.value.trim(),link:ln.value.trim()});
-  save();drawCart();open('cart')});
- ['biz','link'].forEach(id=>$('#'+id).addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true')check(e.target,id==='biz'?e.target.value.trim().length>1:/^https:\/\/\S+\.\S+/.test(e.target.value.trim()))}));
+ const chk=()=>{const v=ln.value.trim(),ok=!v||valid(v);ln.setAttribute('aria-invalid',!ok);$('#link-e').classList.toggle('on',!ok);return ok};
+ ln.addEventListener('blur',e=>{if(!e.relatedTarget||!e.relatedTarget.matches('#add,#bbAdd'))chk()});ln.addEventListener('input',()=>{if(ln.getAttribute('aria-invalid')==='true')chk()});
+ const add=()=>{if(!chk()){ln.focus();return}const biz=$('#biz').value.trim(),link=ln.value.trim();const ex=cart.find(l=>l.id===p.id&&l.biz===biz&&l.link===link);if(ex)ex.q=Math.min(20,ex.q+q);else cart.push({id:p.id,q,biz,link});save();drawCart();open('cart')};
+ f.addEventListener('submit',e=>{e.preventDefault();add()});
+ $('#bbAdd').addEventListener('click',add);
+ $('#ld-page').textContent=JSON.stringify({"@context":"https://schema.org","@type":"Product","name":p.full,"description":p.sum,"image":p.gal.map(g=>src(g[0])),"brand":{"@type":"Brand","name":"TapReview"},"offers":{"@type":"Offer","price":p.price.toFixed(2),"priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://nis1yv-dw.myshopify.com/"}});
 };
 
+/* review estimator: pure maths first, UI second */
+const EST_MONTH_DAYS=30.44;
+const estimate=({traffic,tapPct,donePct,days})=>{const daily=traffic*tapPct/100;const md=days*EST_MONTH_DAYS/7;const r=donePct/100;
+ return{monthDays:md,taps:{day:daily,week:daily*days,month:daily*md},rev:{day:daily*r,week:daily*days*r,month:daily*md*r}}};
+const fmtN=x=>{if(!isFinite(x))return'—';x=+x.toPrecision(12);if(x===0)return'0';const a=Math.abs(x);
+ if(a<0.01)return'<0.01';const d=a<10?2:a<1000?1:0;return x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d})};
+const fmtD=x=>(+x).toLocaleString('en-US',{maximumFractionDigits:2});
+const fmtI=x=>String(+(+x).toPrecision(12));
+const fmtP=x=>(+(+x).toPrecision(12)).toLocaleString('en-US',{maximumFractionDigits:4});
+window.TRCalc={estimate,fmtN};
+(()=>{const F=$('#calcForm');if(!F)return;
+ const SC=[{id:'low',name:'Conservative',tap:0.25,done:20},{id:'mid',name:'Estimated',tap:0.5,done:30},{id:'high',name:'Higher engagement',tap:1,done:40}];
+ const D={traffic:300,days:7,sc:SC.map(x=>({tap:x.tap,done:x.done}))};
+ const st={traffic:D.traffic,days:D.days,sc:D.sc.map(x=>({...x})),cur:1,period:'month',bad:{}};
+ const RM=matchMedia('(prefers-reduced-motion:reduce)');
+ const radios=(el,name,items,val)=>{el.innerHTML=items.map(([v,t,al])=>`<label><input type="radio" name="${name}" value="${v}"${v==val?' checked':''}${al?` aria-label="${al}"`:''}>${t}</label>`).join('')};
+ radios($('#c-days'),'c-days',[1,2,3,4,5,6,7].map(n=>[n,n,`${n} day${n>1?'s':''} a week`]),st.days);
+ radios($('#c-scn'),'c-scn',SC.map((x,i)=>[i,x.name]),st.cur);
+ radios($('#c-period'),'c-period',[['day','Day'],['week','Week'],['month','Month']],st.period);
+ const pairs=[['traffic','#c-traffic',100000],['tap','#c-tap',100],['done','#c-done',100]];
+ const setSl=(r,v)=>{r.value=Math.min(+r.max,v);r.style.setProperty('--p',(Math.min(+r.max,v)/ +r.max*100)+'%')};
+ const fillInputs=()=>{const c=st.sc[st.cur];const v={traffic:st.traffic,tap:c.tap,done:c.done};
+  pairs.forEach(([k,sel])=>{const n=$(sel);if(document.activeElement!==n)n.value=fmtI(v[k]);setSl($(sel+'-r'),v[k]);n.closest('.num').classList.remove('bad');n.removeAttribute('aria-invalid');$(sel+'-e').hidden=true});st.bad={}};
+ const tween=new Map();
+ const show=(el,val)=>{const from=+el.dataset.v||0;el.dataset.v=val;el.setAttribute('aria-label',fmtN(val));if(RM.matches||!isFinite(val)||from===val){el.textContent=fmtN(val);return}
+  cancelAnimationFrame(tween.get(el));const t0=performance.now(),dur=420;
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=k<1?fmtN(from+(val-from)*e):fmtN(val);if(k<1)tween.set(el,requestAnimationFrame(step))};tween.set(el,requestAnimationFrame(step))};
+ let liveT;
+ const render=()=>{const bad=Object.keys(st.bad).length>0;const c=st.sc[st.cur];
+  const all=st.sc.map(x=>estimate({traffic:st.traffic,tapPct:x.tap,donePct:x.done,days:st.days}));const E=all[st.cur];
+  $('#c-days-h').textContent=st.days===7?`Open every day: monthly figures use the average month of ${EST_MONTH_DAYS} days.`:`Monthly figures use ${st.days} × ${EST_MONTH_DAYS} ÷ 7 = ${fmtD(E.monthDays)} open days in an average month.`;
+  $('#c-scn-name').textContent=SC[st.cur].name+' scenario';
+  const isDef=c.tap===D.sc[st.cur].tap&&c.done===D.sc[st.cur].done;
+  $('#c-chip').classList.toggle('hyp',isDef);$('#c-chip span').textContent=isDef?'Hypothetical · illustrative rates':'Projection · your assumptions';
+  $('#c-assume').textContent=isDef?`Showing TapReview's illustrative values for “${SC[st.cur].name}”: ${fmtP(c.tap)}% tap, ${fmtP(c.done)}% complete. They're examples, not measured data.`:`“${SC[st.cur].name}” uses your values: ${fmtP(c.tap)}% tap, ${fmtP(c.done)}% complete.`;
+  if(bad){['#k-taps','#k-rev'].forEach(s=>{$(s).textContent='—';$(s).dataset.v=0});$('#c-formula').textContent='Fix the highlighted field to see estimates.';$('#c-per').innerHTML='';$('#c-bars').innerHTML='';return}
+  show($('#k-taps'),E.taps.month);show($('#k-rev'),E.rev.month);
+  $('#c-formula').innerHTML=`<b>${fmtP(st.traffic)}</b> customers × <b>${fmtP(c.tap)}%</b> tap × <b>${fmtD(E.monthDays)}</b> open days = <b>${fmtN(E.taps.month)}</b> taps<br>× <b>${fmtP(c.done)}%</b> complete = <b>${fmtN(E.rev.month)}</b> completed reviews (average per month)`;
+  $('#c-per').innerHTML=[['day','Day'],['week','Week'],['month','Month']].map(([k,t])=>`<tr><th scope="row">${t}</th><td>${fmtN(E.taps[k])}</td><td>${fmtN(E.rev[k])}</td></tr>`).join('');
+  const P=st.period,mx=Math.max(...all.map(e=>e.taps[P]));
+  $('#c-bars').innerHTML=all.map((e,i)=>`<li class="${i===st.cur?'on':''}"><div class="bt"><b>${SC[i].name}</b><span>${fmtP(st.sc[i].tap)}% tap · ${fmtP(st.sc[i].done)}% complete</span></div>
+   <div class="track"><div class="br"><div role="img" aria-label="${SC[i].name}: ${fmtN(e.taps[P])} expected taps per ${P}"><i data-w="${mx?e.taps[P]/mx*100:0}"></i></div><span aria-hidden="true">${fmtN(e.taps[P])}</span></div>
+   <div class="br r"><div role="img" aria-label="${SC[i].name}: ${fmtN(e.rev[P])} expected completed reviews per ${P}"><i data-w="${mx?e.rev[P]/mx*100:0}"></i></div><span aria-hidden="true">${fmtN(e.rev[P])}</span></div></div></li>`).join('');
+  requestAnimationFrame(()=>$$('#c-bars i').forEach(i=>i.style.width=i.dataset.w+'%'));
+  clearTimeout(liveT);liveT=setTimeout(()=>{$('#c-live').textContent=`${SC[st.cur].name} scenario: about ${fmtN(E.taps.month)} taps and ${fmtN(E.rev.month)} completed reviews a month, on average. Not guaranteed.`},700)};
+ const setVal=(k,v)=>{if(k==='traffic')st.traffic=v;else st.sc[st.cur][k]=v};
+ pairs.forEach(([k,sel,max])=>{const n=$(sel),r=$(sel+'-r');
+  r.addEventListener('input',()=>{const v=+r.value;setVal(k,v);n.value=fmtI(v);setSl(r,v);n.closest('.num').classList.remove('bad');n.removeAttribute('aria-invalid');$(sel+'-e').hidden=true;delete st.bad[k];render()});
+  n.addEventListener('input',()=>{const t=n.value.trim(),v=+t;const ok=t!==''&&isFinite(v)&&v>=0&&v<=max;
+   n.closest('.num').classList.toggle('bad',!ok);n.setAttribute('aria-invalid',!ok);$(sel+'-e').hidden=ok;
+   if(ok){delete st.bad[k];setVal(k,v);setSl(r,v)}else st.bad[k]=1;render()});
+  n.addEventListener('blur',()=>{if(!st.bad[k])n.value=fmtI(k==='traffic'?st.traffic:st.sc[st.cur][k])})});
+ $('#c-days').addEventListener('change',e=>{st.days=+e.target.value;render()});
+ $('#c-scn').addEventListener('change',e=>{st.cur=+e.target.value;fillInputs();render()});
+ $('#c-period').addEventListener('change',e=>{st.period=e.target.value;render()});
+ $('#c-reset').addEventListener('click',()=>{st.traffic=D.traffic;st.days=D.days;st.sc=D.sc.map(x=>({...x}));st.cur=1;st.period='month';$$('#c-days input').forEach(i=>i.checked=+i.value===7);$$('#c-scn input').forEach(i=>i.checked=i.value==='1');$$('#c-period input').forEach(i=>i.checked=i.value==='month');fillInputs();render()});
+ fillInputs();render()})();
+
 /* router */
-const route=()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(document.querySelector('.drawer.on')){lastFocus=null;closeAll()}const h=location.hash.slice(1),p=P.find(x=>x.id===h);
- $('#v-home').hidden=!!p||h==='shop';$('#v-shop').hidden=h!=='shop';$('#v-product').hidden=!p;
- document.querySelectorAll('nav.main a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h));
- if(p){drawProduct(p);document.title='TapReview '+p.name;scrollTo(0,0)}
- else if(h==='shop'){drawShop();document.title='Shop TapReview';scrollTo(0,0)}
- else{document.title='TapReview redesign demo';const t=h&&h!=='home'&&document.getElementById(h);t?t.scrollIntoView():scrollTo(0,0)}};
-document.querySelectorAll('table.stack').forEach(t=>{const hs=[...t.rows[0].cells].map(c=>c.textContent.trim());[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>{if(c.tagName==='TD')c.dataset.l=hs[i]}))});
+const route=()=>{$$('dialog[open]').forEach(d=>d.close());close(false);
+ const h=location.hash.slice(1),p=P.find(x=>x.id===h);
+ $('#v-home').hidden=!!p;$('#v-product').hidden=!p;
+ 
+ $$('nav.main a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h));
+ if(p){drawProduct(p);document.title=p.full+' — TapReview';scrollTo(0,0);$('#v-product h1').setAttribute('tabindex','-1');$('#v-product h1').focus({preventScroll:true})}
+ else{document.title='TapReview — NFC review stands and cards';$('#ld-page').textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":FAQ.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))});
+  const t=h&&h!=='home'&&document.getElementById(h);if(t)t.scrollIntoView();else scrollTo(0,0)}
+ watchHero();reveal()};
 addEventListener('hashchange',route);route();drawCart();
 }
 </script>

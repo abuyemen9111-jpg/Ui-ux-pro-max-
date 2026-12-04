@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="obsidian">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TapReview product page (direction board)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/tr.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='13' width='6.5' height='6' fill='%231E7ED2'/%3E%3Crect x='9.5' y='13' width='6.5' height='6' fill='%234EA266'/%3E%3Crect x='16' y='13' width='6.5' height='6' fill='%23F6BA2A'/%3E%3Crect x='22.5' y='13' width='6.5' height='6' fill='%23F65A36'/%3E%3C/svg%3E">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr solid">
+ <div class="wrap bar">
+  <a class="brand" href="home.html"><i aria-hidden="true"></i>TapReview</a>
+  <nav class="nav" aria-label="Main"><a href="home.html#products" aria-current="page">Products</a><a href="home.html#how">How it works</a><a href="home.html#calculator">Review calculator</a><a href="home.html#reviews">Reviews</a><a href="home.html#contact">Contact</a></nav>
+  <button class="ib" type="button" data-cart aria-label="Open cart"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><span class="count" data-count hidden>0</span></button>
+  <button class="ib menu-b" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+ </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Mobile">
+ <button class="ib x" type="button" aria-label="Close menu"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+ <a href="home.html#products">Products</a><a href="home.html#how">How it works</a><a href="home.html#calculator">Review calculator</a><a href="home.html#reviews">Reviews</a><a href="home.html#contact">Contact</a>
+</nav>
+
+<main id="main" class="wrap">
+ <p class="crumbs"><a href="home.html">Home</a> / <a href="home.html#products">Products</a> / <span data-t="title"></span></p>
+ <div class="pdp">
+  <div class="gal" data-tilt-zone>
+   <div class="gal-main" id="gal-main"></div>
+   <div class="thumbs" id="thumbs" role="group" aria-label="Product views"></div>
+   <p class="note" style="margin-top:10px">Supplier product image. <span class="flag">More angles &amp; real photos needed</span></p>
+  </div>
+
+  <div class="buy">
+   <span class="kicker" data-t="kicker"></span>
+   <h1 data-t="title"></h1>
+   <span class="price" data-t="price"></span>
+   <p class="sep" data-t="sep" hidden></p>
+   <p class="vp" data-t="vp"></p>
+
+   <form id="buy" novalidate>
+    <div class="box">
+     <h2>Your review link</h2>
+     <p class="note">We program the product to this link. You can also check out without it and send it later.</p>
+     <div class="fld"><label for="f-name">Business name <small>(optional now)</small></label>
+      <input id="f-name" name="properties[Business Name]" autocomplete="organization" maxlength="120" aria-describedby="f-name-h"><p class="hint" id="f-name-h">As it appears on Google, so we can confirm the link is yours.</p></div>
+     <div class="fld"><label for="f-link">Google review link <small>(optional now)</small></label>
+      <input id="f-link" name="properties[Google Review Link]" type="url" inputmode="url" autocomplete="url" maxlength="500" placeholder="https://" aria-describedby="f-link-h f-link-w">
+      <p class="hint" id="f-link-h">Google Maps app: your listing → Share → Copy link. Or Google Business Profile → “Ask for reviews.”</p>
+      <p class="warn" id="f-link-w" hidden></p></div>
+     <details style="margin-top:14px"><summary class="tlink" style="cursor:pointer;font-size:14px">Don’t have it ready?</summary>
+      <p class="note" style="margin-top:8px">Check out anyway. We’ll email you a simple way to send it, with reminders on day 2 and day 5. Nothing ships until your link is confirmed. If we don’t have a confirmed link within 14 days, we’ll offer cancellation and a full refund.</p></details>
+    </div>
+    <div class="atc">
+     <div class="qty"><button type="button" data-qd="-1" aria-label="Decrease quantity">−</button><input id="qty" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-qd="1" aria-label="Increase quantity">+</button></div>
+     <button class="btn b-ink" id="atc" type="submit">Add to cart · <span data-t="price"></span></button>
+    </div>
+   </form>
+
+   <ul class="assure">
+    <li><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span><b>Confirmed before programming.</b> Our confirmation names the business your link leads to, so you can check it’s yours.</span></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg><span><b>Free standard US shipping.</b> The only shipping option. Usually 5–10 business days after shipping. International at the actual rate.</span></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span><b>14-day change of mind</b> for unopened, unused products. Damaged, wrong or not working: replaced or refunded at our cost. <a class="tlink" href="https://nis1yv-dw.myshopify.com/policies/refund-policy">Refund policy</a></span></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><b>30-Day Limited Warranty</b> on product defects. <a class="tlink" href="https://nis1yv-dw.myshopify.com/pages/30-day-limited-warranty">Read the warranty</a></span></li>
+   </ul>
+  </div>
+ </div>
+
+ <section class="pdp-more" style="padding-bottom:var(--band)" aria-label="Details">
+  <div>
+   <h2 style="font-size:clamp(26px,3vw,36px);margin-bottom:20px">Specifications</h2>
+   <table class="specs"><tbody>
+    <tr><th scope="row">What’s included</th><td><ul style="margin:0;padding-left:18px" data-t="includes"></ul></td></tr>
+    <tr><th scope="row">Form</th><td data-t="form"></td></tr>
+    <tr><th scope="row">NFC chip</th><td>NTAG215, passive. No battery, no charging, no Wi-Fi</td></tr>
+    <tr><th scope="row">Works with</th><td>Compatible NFC-capable smartphones (iPhone and Android with NFC). The phone needs internet to open the page</td></tr>
+    <tr><th scope="row">App needed</th><td>None, for you or your customers</td></tr>
+    <tr><th scope="row">Programming</th><td>To your Google review link and business name, before shipping</td></tr>
+    <tr><th scope="row">Dimensions</th><td><span class="flag">Awaiting confirmation</span></td></tr>
+   </tbody></table>
+  </div>
+  <div>
+   <h2 style="font-size:clamp(26px,3vw,36px);margin-bottom:20px">How it works</h2>
+   <ol class="order" style="grid-template-columns:1fr;gap:12px">
+    <li><span class="n" style="margin-bottom:10px">01 · Place it</span><p data-t="place"></p></li>
+    <li><span class="n" style="margin-bottom:10px">02 · Tap</span><p>A customer holds an NFC-capable phone to it.</p></li>
+    <li><span class="n" style="margin-bottom:10px">03 · Review page opens</span><p>Your Google review page opens on their phone. Leaving a review is their choice.</p></li>
+   </ol>
+   <p class="note" style="margin-top:16px">TapReview makes your review page easier to reach. It doesn’t guarantee reviews, ratings or rankings.</p>
+  </div>
+ </section>
+
+ <section style="padding-bottom:var(--band)" aria-labelledby="h-rel">
+  <h2 id="h-rel" style="font-size:clamp(26px,3vw,36px);margin-bottom:20px">Also consider</h2>
+  <div class="lineup" id="related"></div>
+ </section>
+</main>
+
+<div class="sticky-atc" aria-label="Quick add to cart"><div class="t"><b data-t="title"></b><span data-t="price"></span></div><button class="btn b-ink" type="button" id="atc2">Add to cart</button></div>
+
+<footer class="ft">
+ <div class="wrap"><div class="ft-b" style="margin-top:0;border-top:0;padding-top:0"><span>© 2026 TapReview · <a class="tlink" href="mailto:tapreviewbusinesshq@gmail.com">tapreviewbusinesshq@gmail.com</a></span><span>TapReview is not affiliated with, endorsed by, or sponsored by Google.</span></div></div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart" role="dialog" aria-modal="true">
+ <div class="dr-h"><h2>Cart</h2><button class="ib" type="button" aria-label="Close cart"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <div class="dr-b"></div>
+ <div class="dr-f"><div class="row"><span>Subtotal</span><span class="price" data-sub>$0.00</span></div><p class="note" style="margin-bottom:12px">Free standard US shipping. Taxes at checkout.</p><button class="btn b-ink wide" type="button" data-checkout>Check out</button></div>
+</aside>
+
+<script src="js/products.js"></script>
+<script>
+/* Fill the page from the product record (in Liquid: product.title, product.price etc.). */
+(function(){
+ var key=new URLSearchParams(location.search).get('p'); if(!TRP.P[key]) key='counter-stand';
+ var p=TRP.P[key], cmp=TRP.compare(key), q=function(s){return document.querySelectorAll(s)};
+ document.title=p.title+' · TapReview (direction board)';
+ var set=function(k,v){q('[data-t="'+k+'"]').forEach(function(el){el.textContent=v})};
+ set('title',p.title); set('price',TRP.money(p.cents)); set('vp',p.vp); set('kicker',p.kind==='core'?p.form:'Bundle');
+ set('form',p.form||p.parts.map(function(x){return x[1]+' × '+TRP.P[x[0]].title}).join(' + '));
+ set('place',p.place?'Put it '+p.place.charAt(0).toLowerCase()+p.place.slice(1)+'.':p.for);
+ q('[data-t="includes"]')[0].innerHTML=p.includes.map(function(x){return '<li>'+x+'</li>'}).join('');
+ if(cmp){var s=q('[data-t="sep"]')[0];s.hidden=false;s.innerHTML='Bought separately: '+TRP.money(cmp.separately)+'. This pack: <b>'+TRP.money(cmp.bundle)+'</b>, '+TRP.money(cmp.diff)+' less.'}
+ /* Gallery: product image, plus the interactive 3D card on card products. */
+ var views=[{t:'img'}]; if(key==='tap-card') views.push({t:'3d'});
+ var main=document.getElementById('gal-main'), th=document.getElementById('thumbs');
+ function show(i){
+  var v=views[i];
+  main.innerHTML=v.t==='img'?'<img src="img/'+p.img+'.webp" srcset="img/'+p.img+'-640.webp 640w, img/'+p.img+'.webp 1200w" sizes="(min-width:900px) 55vw, 100vw" width="1200" height="1200" fetchpriority="high" alt="'+p.full+', supplier product image">'
+   :'<div class="c3d" data-card3d><div class="c3d-float"><div class="c3d-card"><span class="c3d-layer" style="--z:3"></span><span class="c3d-layer" style="--z:2"></span><span class="c3d-layer" style="--z:1"></span><img class="c3d-face" src="img/card-front.webp" width="598" height="894" alt="Tap Card front, interactive view"><span class="c3d-sheen"></span></div></div><span class="c3d-shadow"></span></div>';
+  [].forEach.call(th.children,function(b,j){b.setAttribute('aria-current',i===j)});
+ }
+ if(views.length>1){th.innerHTML=views.map(function(v,i){return v.t==='img'?'<button type="button" aria-label="Product image"><img src="img/'+p.img+'-640.webp" alt="" width="76" height="76"></button>':'<button type="button" class="t3d" aria-label="Interactive 3D view">3D</button>'}).join('');
+  [].forEach.call(th.children,function(b,i){b.addEventListener('click',function(){show(i);if(views[i].t==='3d')window.TRTilt&&TRTilt()})});} else th.hidden=true;
+ show(0);
+ /* Related */
+ var rel={'counter-stand':['counter-starter','table-plate','tap-card'],'table-plate':['counter-stand','tap-card','two-card-pack'],'tap-card':['two-card-pack','counter-starter','three-pack'],
+  'two-card-pack':['tap-card','three-pack','counter-starter'],'counter-starter':['counter-stand','tap-card','two-card-pack'],'three-pack':['two-card-pack','tap-card','counter-starter']}[key];
+ window.TR_REL=rel;
+ /* Soft link check: warns, never blocks (the policy allows checkout without a link). */
+ var link=document.getElementById('f-link'), w=document.getElementById('f-link-w');
+ function check(){var v=link.value.trim(); if(!v){w.hidden=true;return true}
+  var ok=/^https?:\/\/[^\s]+\.[^\s]+$/i.test(v), g=/(google\.[a-z.]+|goo\.gl|g\.page)\//i.test(v);
+  w.hidden=ok&&g; w.textContent=!ok?'This doesn’t look like a web link. Check it starts with https://':'This isn’t a Google link we recognise. You can still add it; we confirm every link with you before programming.';
+  return ok;}
+ link.addEventListener('blur',check);
+ var qty=document.getElementById('qty');
+ document.querySelectorAll('[data-qd]').forEach(function(b){b.addEventListener('click',function(){qty.value=Math.max(1,Math.min(99,(parseInt(qty.value,10)||1)+ +b.dataset.qd))})});
+ function add(){ if(!check()){link.focus();return}
+  TRCart.add(key,Math.max(1,Math.min(99,parseInt(qty.value,10)||1)),document.getElementById('f-name').value.trim(),link.value.trim()); }
+ document.getElementById('buy').addEventListener('submit',function(e){e.preventDefault();add()});
+ document.getElementById('atc2').addEventListener('click',function(){document.getElementById('buy').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){document.getElementById('f-link').focus({preventScroll:true})},450)});
+})();
+</script>
+<script src="js/site.js"></script>
+<script>
+document.getElementById('related').innerHTML='';
+(function(){var r=document.getElementById('related');window.TR_REL.forEach(function(k){var p=TRP.P[k];
+ r.insertAdjacentHTML('beforeend','<article class="tile"><div class="tile-img"><img src="img/'+p.img+'-640.webp" width="640" height="640" loading="lazy" decoding="async" alt="'+p.full+', supplier product image"></div><div class="tile-b"><h3><a href="product.html?p='+k+'">'+p.title+'</a></h3><p class="for">'+p.for+'</p><div class="row"><span class="price">'+TRP.money(p.cents)+'</span></div></div></article>')})})();
+</script>
+</body>
+</html>

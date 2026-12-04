@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="obsidian">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TapReview: your Google review page, one tap away (direction board)</title>
+<meta name="description" content="NFC cards, stands and plates programmed with your Google review link before they ship. Customers tap with an NFC-capable phone and your review page opens. No app, no battery.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<link rel="preload" as="image" href="img/card-front.webp" fetchpriority="high">
+<link rel="stylesheet" href="css/tr.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='13' width='6.5' height='6' fill='%231E7ED2'/%3E%3Crect x='9.5' y='13' width='6.5' height='6' fill='%234EA266'/%3E%3Crect x='16' y='13' width='6.5' height='6' fill='%23F6BA2A'/%3E%3Crect x='22.5' y='13' width='6.5' height='6' fill='%23F65A36'/%3E%3C/svg%3E">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-nfc" viewBox="0 0 24 24"><path d="M8.5 8.5a5 5 0 0 1 0 7M12 6a8.5 8.5 0 0 1 0 12M15.5 3.5a12 12 0 0 1 0 17"/><circle cx="5" cy="12" r="1.2"/></symbol>
+ <symbol id="i-app" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M3 3l18 18"/></symbol>
+ <symbol id="i-bat" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M22 10.5v3M3 3l18 18"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+ <div class="wrap bar">
+  <a class="brand" href="home.html"><i aria-hidden="true"></i>TapReview</a>
+  <nav class="nav" aria-label="Main">
+   <a href="#products">Products</a><a href="#how">How it works</a><a href="#calculator">Review calculator</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="ib" type="button" data-cart aria-label="Open cart"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><span class="count" data-count hidden>0</span></button>
+  <button class="ib menu-b" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+ </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Mobile">
+ <button class="ib x" type="button" aria-label="Close menu"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+ <a href="#products">Products</a><a href="#how">How it works</a><a href="#calculator">Review calculator</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+</nav>
+
+<main id="main">
+<!-- 1 · HERO -->
+<section class="stage hero" data-hero data-tilt-zone aria-labelledby="h1">
+ <div class="wrap hero-g">
+  <div>
+   <p class="eyebrow mono">NFC review cards, stands &amp; plates</p>
+   <h1 id="h1">Your review page, one tap away.</h1>
+   <p class="lead">Programmed with your Google review link before it ships. Customers tap with an NFC-capable phone and your review page opens. No app. No battery. Pay once.</p>
+   <div class="ctas">
+    <a class="btn b-accent" href="#products">Shop TapReview <span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn b-line" href="#how">See how it works</a>
+   </div>
+   <p class="hero-facts"><span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Free standard US shipping</span><span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>One-time purchase</span></p>
+  </div>
+  <div class="hero-vis">
+   <div class="c3d" data-card3d>
+    <div class="c3d-float">
+     <div class="c3d-card">
+      <span class="c3d-layer" style="--z:3" aria-hidden="true"></span><span class="c3d-layer" style="--z:2" aria-hidden="true"></span><span class="c3d-layer" style="--z:1" aria-hidden="true"></span>
+      <img class="c3d-face" src="img/card-front.webp" srcset="img/card-front-400.webp 400w, img/card-front.webp 598w" sizes="(min-width:900px) 330px, 230px" width="598" height="894" fetchpriority="high" alt="The TapReview Tap Card, front: Google “G” logo, the words “review us on Google”, five gold stars and a tap-your-phone icon.">
+      <span class="c3d-sheen" aria-hidden="true"></span>
+      <span class="tapring" aria-hidden="true"></span>
+     </div>
+    </div>
+    <span class="c3d-shadow" aria-hidden="true"></span>
+   </div>
+   <p class="note mono" style="text-align:center;margin-top:6px">Tap Card · front · from the supplier render</p>
+  </div>
+ </div>
+</section>
+
+<!-- 2 · FACTS (all from Terms §2 / product pages) -->
+<section aria-label="Product facts">
+ <div class="wrap">
+  <div class="facts">
+   <div><svg class="i" aria-hidden="true"><use href="#i-app"/></svg><p><b>No app</b><span>Nothing for customers to download</span></p></div>
+   <div><svg class="i" aria-hidden="true"><use href="#i-bat"/></svg><p><b>No battery, no charging</b><span>The NFC chip is passive</span></p></div>
+   <div><svg class="i" aria-hidden="true"><use href="#i-nfc"/></svg><p><b>NTAG215 NFC chip</b><span>Inside every card, stand and plate</span></p></div>
+   <div><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><p><b>Programmed for you</b><span>To your Google review link, before it ships</span></p></div>
+   <div><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><p><b>iPhone &amp; Android</b><span>Phones with NFC and an internet connection</span></p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 · TAP DEMONSTRATION -->
+<section class="stage band" id="how" aria-labelledby="h-how" style="margin-top:var(--band)">
+ <div class="wrap">
+  <div class="head">
+   <div><p class="eyebrow mono">The tap, step by step</p><h2 id="h-how">What your customer actually does.</h2></div>
+   <p class="lead">Scroll through the four moments. This is an illustration. The phone screens are simplified and Google’s real page looks different.</p>
+  </div>
+  <div class="demo-g">
+   <div class="demo-vis">
+    <div class="scene" id="scene" data-step="1" role="img" aria-label="Illustration: a Counter Stand on a counter and a phone tapping it.">
+     <span class="scene-tag chip"><i></i>Illustration</span>
+          <div class="scene-stand"><img src="img/counter-stand-640.webp" width="640" height="640" loading="lazy" decoding="async" alt=""></div>
+     <div class="field" aria-hidden="true"><i></i><i></i></div>
+     <div class="phone" aria-hidden="true"><div class="phone-s">
+      <div class="ps-lock"><b>10:24</b><div class="ps-note"><b>Website</b><br>Tap to open your review page</div></div>
+      <div class="ps-page"><div class="url">your Google review link</div><div class="sk" style="width:70%"></div><div class="sk" style="width:45%"></div>
+       <div class="stars"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></div>
+       <div class="box"></div><small>Review or not: their choice.</small></div>
+     </div></div>
+    </div>
+    <p class="sr" id="scene-live" aria-live="polite"></p>
+   </div>
+   <ol class="steps-l">
+    <li data-step-i="1"><span class="k">01 · On the counter</span><h3>It’s already set up.</h3><p>The stand arrives programmed with your Google review link. Place it where customers pay or wait. It needs no power and no Wi-Fi.</p></li>
+    <li data-step-i="2"><span class="k">02 · The tap</span><h3>The customer holds their phone to it.</h3><p>An NFC-capable phone reads the chip. On many phones a notification appears first, and tapping it opens the page.</p></li>
+    <li data-step-i="3"><span class="k">03 · The page opens</span><h3>Your Google review page loads.</h3><p>The phone needs an internet connection. Google runs the page and decides how it looks.</p></li>
+    <li data-step-i="4"><span class="k">04 · Their choice</span><h3>They choose whether to review.</h3><p>A tap doesn’t guarantee a review. Whether they leave one, and what it says, is up to the customer.</p></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<!-- 4 · ORDERING STEPS (Shipping §3) -->
+<section class="band light" aria-labelledby="h-order">
+ <div class="wrap">
+  <div class="head"><div><p class="eyebrow mono">Ordering</p><h2 id="h-order">Three steps, and we do the programming.</h2></div>
+   <p class="lead">Nothing ships until your link is confirmed. That protects you from receiving a product programmed to the wrong page.</p></div>
+  <ol class="order">
+   <li class="rv"><span class="n">01</span><h3>Choose a product</h3><p>A stand for the counter, a plate for tables, a card to hand over, or a bundle.</p></li>
+   <li class="rv"><span class="n">02</span><h3>Give us your link</h3><p>Paste your Google review link and business name on the product page, or check out without them and we’ll email you to collect them.</p></li>
+   <li class="rv"><span class="n">03</span><h3>Confirm, program, ship</h3><p>Our confirmation names the business your link leads to, so you can check it’s yours. Then we program and ship.</p></li>
+  </ol>
+ </div>
+</section>
+
+<!-- 5 · LINEUP -->
+<section class="band" id="products" aria-labelledby="h-prod">
+ <div class="wrap">
+  <div class="head"><div><p class="eyebrow mono">The lineup</p><h2 id="h-prod">Choose where your reviews happen.</h2></div>
+   <p class="lead">Every product is programmed to your Google review link before it ships. One-time purchase, no subscription. The only difference is where it lives.</p></div>
+  <div class="lineup" id="lineup-core"></div>
+  <h3 class="kicker" style="margin:48px 0 16px">Bundles · for more than one spot</h3>
+  <div class="lineup bundles" id="lineup-bundles"></div>
+  <p class="note" style="margin-top:16px">“Bought separately” adds the current prices of the single products in each bundle. <span class="flag">Board: prices snapshot 2026-12-04 · theme reads live prices</span></p>
+ </div>
+</section>
+
+<!-- 6 · CHOOSER -->
+<section class="band light" aria-labelledby="h-fit" style="padding-top:clamp(56px,7vw,96px)">
+ <div class="wrap">
+  <div class="head"><div><p class="eyebrow mono">Which one fits?</p><h2 id="h-fit">Pick by where customers are standing.</h2></div>
+   <p class="lead">All three use the same NFC chip and open the same review page. They differ in shape and placement.</p></div>
+  <div class="tbl-wrap" role="region" aria-label="Product comparison" tabindex="0">
+   <table class="cmp">
+    <thead><tr><td></td><th scope="col">Counter Stand</th><th scope="col">Table Plate</th><th scope="col">Tap Card</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">Form</th><td>Upright stand</td><td>Flat plate, white, adhesive-backed</td><td>Card</td></tr>
+     <tr><th scope="row">Placement</th><td>Counter or reception desk, where customers pay or wait</td><td>Restaurant tables, café counters, service stations</td><td>At the register, or handed to a customer after their visit</td></tr>
+     <tr><th scope="row">Size</th><td colspan="3"><span class="flag">Awaiting confirmed dimensions</span></td></tr>
+     <tr><th scope="row">Price</th><td class="price" data-p="counter-stand"></td><td class="price" data-p="table-plate"></td><td class="price" data-p="tap-card"></td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- 7 · CALCULATOR -->
+<section class="stage band" id="calculator" aria-labelledby="h-calc">
+ <div class="wrap">
+  <div class="head"><div><p class="eyebrow mono">Review calculator</p><h2 id="h-calc">Taps aren’t reviews. See the difference.</h2></div>
+   <p class="lead">Enter your own numbers. The calculator shows how many customers might tap, and how many of those might leave a review, under assumptions you control.</p></div>
+  <div class="calc" id="calc">
+   <div class="panel">
+    <div class="scn" role="group" aria-label="Scenario"><button type="button" aria-pressed="false">Conservative</button><button type="button" aria-pressed="true">Moderate</button><button type="button" aria-pressed="false">Optimistic</button></div>
+    <div class="ctl"><div class="ctl-h"><label for="n-customers">Customers per month</label><div class="num"><input id="n-customers" inputmode="numeric" autocomplete="off" aria-describedby="e-customers h-customers"></div></div>
+     <input type="range" id="r-customers" data-k="customers" min="0" max="1000" step="1" aria-label="Customers per month">
+     <p class="help" id="h-customers">Every customer you serve in a month.</p><p class="err" id="e-customers" hidden></p></div>
+    <div class="ctl"><div class="ctl-h"><label for="n-offered">Offered the tap</label><div class="num"><input id="n-offered" inputmode="decimal" autocomplete="off" aria-describedby="e-offered h-offered"><span>%</span></div></div>
+     <input type="range" id="r-offered" data-k="offered" min="0" max="100" step="0.5" aria-label="Percent of customers offered the tap">
+     <p class="help" id="h-offered">Share of customers who see the product or are invited to tap.</p><p class="err" id="e-offered" hidden></p></div>
+    <div class="ctl"><div class="ctl-h"><label for="n-tap">Tap rate</label><div class="num"><input id="n-tap" inputmode="decimal" autocomplete="off" aria-describedby="e-tap h-tap"><span>%</span></div></div>
+     <input type="range" id="r-tap" data-k="tap" min="0" max="100" step="0.5" aria-label="Tap rate percent">
+     <p class="help" id="h-tap">Of those offered, the share who tap. Applies to the selected scenario.</p><p class="err" id="e-tap" hidden></p></div>
+    <div class="ctl"><div class="ctl-h"><label for="n-review">Review rate</label><div class="num"><input id="n-review" inputmode="decimal" autocomplete="off" aria-describedby="e-review h-review"><span>%</span></div></div>
+     <input type="range" id="r-review" data-k="review" min="0" max="100" step="0.5" aria-label="Review rate percent">
+     <p class="help" id="h-review">Of those who tap, the share who submit a review. Applies to the selected scenario.</p><p class="err" id="e-review" hidden></p></div>
+   </div>
+   <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px"><span class="chip"><i></i><span id="chip-t">Example assumptions · not data</span></span><button type="button" class="linkb" id="reset">Reset to examples</button></div>
+    <div id="results">
+     <div class="kpis">
+      <div class="kpi"><small>Taps a month</small><span class="v" id="k-taps">0</span><small>estimated</small></div>
+      <div class="kpi is-rev"><small>Reviews a month</small><span class="v" id="k-rev">0</span><small>estimated</small></div>
+      <div class="kpi is-rev"><small>Reviews a year</small><span class="v" id="k-year">0</span><small>monthly × 12</small></div>
+     </div>
+     <p class="soft" style="margin-top:14px;font-size:14px">Of every 100 taps, about <b id="k-per100" style="color:var(--stage-ink)">30</b> become reviews at this review rate.</p>
+     <div class="funnel">
+      <div class="chart" aria-label="Taps and reviews by scenario">
+       <button type="button" class="col" data-col="0"><span class="bar-t"></span><span class="bar-r"></span></button>
+       <button type="button" class="col" data-col="1"><span class="bar-t"></span><span class="bar-r"></span></button>
+       <button type="button" class="col" data-col="2"><span class="bar-t"></span><span class="bar-r"></span></button>
+      </div>
+      <div class="chart-l" aria-hidden="true"><span data-lab="0"></span><span data-lab="1"></span><span data-lab="2"></span></div>
+      <div class="legend" aria-hidden="true"><span><i></i>Taps</span><span><i class="r"></i>Submitted reviews</span></div>
+     </div>
+     <div class="math" aria-label="How this is calculated"><div id="m-1"></div><div id="m-2"></div><div id="m-3"></div><div id="m-4"></div></div>
+     <div class="scn-wrap" role="region" aria-label="Scenario table" tabindex="0"><table class="scn-t"><caption class="sr">Assumptions and results for all three scenarios</caption>
+      <thead><tr><th scope="col">Scenario</th><th scope="col">Tap</th><th scope="col">Review</th><th scope="col">Taps/mo</th><th scope="col">Reviews/mo</th><th scope="col">Per year</th></tr></thead>
+      <tbody><tr data-row="0"></tr><tr data-row="1"></tr><tr data-row="2"></tr></tbody></table></div>
+    </div>
+    <div id="results-bad" hidden><p class="err" style="font-size:15px">Fix the highlighted value to see the estimate.</p></div>
+    <p class="disc">Illustrative estimate based on your assumptions. It isn’t a forecast or a guarantee. TapReview has no data on tap or review rates, and the example values are not industry averages. It counts every tap as reaching your review page; a phone without NFC enabled or without signal won’t open it.</p>
+    <div class="calc-foot"><a class="btn b-accent" href="#products">Explore the lineup <span class="arr" aria-hidden="true">→</span></a><span class="flag">Example values need owner approval</span></div>
+    <p class="sr" id="calc-live" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 · WHERE IT FITS -->
+<section class="band" aria-labelledby="h-where">
+ <div class="wrap">
+  <div class="head"><div><p class="eyebrow mono">Where it fits</p><h2 id="h-where">Wherever the visit ends.</h2></div>
+   <p class="lead">Cafés, restaurants, salons, retail counters and service desks. Put it where customers finish, so the review page is one tap away while the visit is fresh.</p></div>
+  <div class="fits">
+   <article class="fit rv"><figure><img src="img/scene-plate.webp" width="540" height="540" loading="lazy" decoding="async" alt="Illustrative render of a TapReview Table Plate on a restaurant table."><span class="cap">Illustrative render</span></figure>
+    <div class="fit-b"><h3>Restaurants &amp; cafés</h3><p>Table Plates where guests sit, a Counter Stand by the register.</p></div></article>
+   <article class="fit rv"><div class="ph"><span><span class="flag">Photo needed</span><br><br>Real Counter Stand at a salon reception desk</span></div><div class="fit-b"><h3>Salons &amp; barbers</h3><p>At the front desk, where clients pay.</p></div></article>
+   <article class="fit rv"><div class="ph"><span><span class="flag">Photo needed</span><br><br>Real stand at a retail checkout</span></div><div class="fit-b"><h3>Retail</h3><p>Beside the till at checkout.</p></div></article>
+   <article class="fit rv"><div class="ph"><span><span class="flag">Photo needed</span><br><br>Tap Card handed over at a service desk</span></div><div class="fit-b"><h3>Service businesses</h3><p>A card at the desk, or handed over at the end of a job.</p></div></article>
+   <article class="fit rv"><div class="ph"><span><span class="flag">Photo needed</span><br><br>Multi-location: one card per site</span></div><div class="fit-b"><h3>More than one location</h3><p>The 3-Pack programs each card to a different location’s link.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<!-- 9 · REVIEWS -->
+<section class="band light" id="reviews" aria-labelledby="h-rev">
+ <div class="wrap">
+  <div class="head"><div><p class="eyebrow mono">Reviews</p><h2 id="h-rev">From customers, via Judge.me.</h2></div>
+   <p class="lead">TapReview is new, so there’s one review so far. We don’t write, buy or edit reviews.</p></div>
+  <div class="rev">
+   <figure class="quote rv" style="margin:0">
+    <div class="stars5" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
+    <blockquote>“Love this tap card! It’s made it so much easier for my customers to leave Google reviews. I’ve already noticed a difference in the number of reviews my business gets. Definitely recommend it to any business owner”</blockquote>
+    <figcaption class="note">Anonymous · via Judge.me</figcaption>
+    <p style="margin-top:14px"><span class="flag">No “verified buyer” label until order &amp; delivery are confirmed</span></p>
+   </figure>
+   <div class="honest rv">
+    <h3>How reviews get here</h3>
+    <p>Reviews on this site are collected by Judge.me, an independent review service. We can’t write, buy or edit them.</p>
+    <p>One review is just one experience. Your results depend on your customers. <a class="tlink" href="https://nis1yv-dw.myshopify.com/pages/reviews">See the reviews page</a></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 · FAQ (answers from the published policies) -->
+<section class="band" id="faq" aria-labelledby="h-faq">
+ <div class="wrap faq-g">
+  <div><p class="eyebrow mono">FAQ</p><h2 id="h-faq">Questions, answered from our policies.</h2></div>
+  <div class="faq">
+   <details><summary>What is TapReview?</summary><div class="a"><p>NFC tap-to-review products: tap cards, counter stands and table plates, plus bundles. When a customer taps one with a compatible NFC-capable smartphone, the phone opens your business’s Google review page.</p></div></details>
+   <details><summary>How does NFC work here?</summary><div class="a"><p>Each product contains a passive NFC chip (NTAG215) holding your review link. When an NFC-capable phone is held to it, the phone reads the link and opens it. The phone needs an internet connection to load the page.</p></div></details>
+   <details><summary>Does my customer need an app?</summary><div class="a"><p>No. No app is required for the customer, and nothing for you to install.</p></div></details>
+   <details><summary>Does it need charging?</summary><div class="a"><p>No. The NFC chip is passive. It has no battery and doesn’t need charging or Wi-Fi.</p></div></details>
+   <details><summary>Does it work with every phone?</summary><div class="a"><p>It works with compatible NFC-capable smartphones, including iPhone and Android phones that have NFC. Phones without NFC, or with NFC turned off, won’t read it. The phone also needs internet to open the page.</p></div></details>
+   <details><summary>What do I need to provide when ordering?</summary><div class="a"><p>Your Google review link and your business name. We program the product to the link exactly as you supply it.</p></div></details>
+   <details><summary>Where do I enter my Google review link?</summary><div class="a"><p>In the two fields on the product page. In the Google Maps app, open your business listing and tap Share → Copy link, or in Google Business Profile choose “Ask for reviews.” Either link works; we confirm it with you before programming.</p></div></details>
+   <details><summary>What if I don’t have my link ready?</summary><div class="a"><p>Check out without it. We’ll email you at the address on your order with a simple way to send it, and remind you on day 2 and day 5. Your order won’t ship until your link is confirmed. If we haven’t received a confirmed link within 14 days, we’ll contact you to offer cancellation and a full refund.</p></div></details>
+   <details><summary>How does programming work?</summary><div class="a"><p>Before programming, we confirm the destination with you. Our confirmation names the business the link leads to, so you can check it’s yours. Then the product is programmed and shipped.</p></div></details>
+   <details><summary>Can I use it for several locations?</summary><div class="a"><p>Yes. The Multi-Location 3-Pack has a card for each of three locations, each programmed to that location’s own review link. Enter your first location when you order; we email you for the others, and nothing ships until all links are confirmed.</p></div></details>
+   <details><summary>What is the shipping policy?</summary><div class="a"><p>Standard shipping is free on every US order, with no minimum. It’s the only option; we don’t offer express. US delivery usually takes 5–10 business days after shipping. International shipping is available at the actual rate, usually 10–15 days. <a class="tlink" href="https://nis1yv-dw.myshopify.com/policies/shipping-policy">Shipping policy</a></p></div></details>
+   <details><summary>What is the return policy?</summary><div class="a"><p>Change of mind: contact us within 14 days of delivery. We can refund a product that is unopened, unused and in its original packaging. If a product arrives damaged, is wrong, or doesn’t open your review page, we replace or refund it, your choice, at our cost. <a class="tlink" href="https://nis1yv-dw.myshopify.com/policies/refund-policy">Refund policy</a></p></div></details>
+   <details><summary>What does the warranty cover?</summary><div class="a"><p>Product defects are covered by our 30-Day Limited Warranty. Please read the full terms on the warranty page. <a class="tlink" href="https://nis1yv-dw.myshopify.com/pages/30-day-limited-warranty">30-Day Limited Warranty</a></p></div></details>
+   <details><summary>Will it get me more reviews?</summary><div class="a"><p>It makes your review page easier to reach. We don’t guarantee any number of reviews, star rating, ranking or sales. Whether a customer leaves a review, and what it says, is their decision.</p></div></details>
+  </div>
+ </div>
+</section>
+
+<!-- 11 · CLOSE -->
+<section class="stage band close" aria-labelledby="h-close">
+ <div class="wrap">
+  <h2 id="h-close">Put your review page on the counter.</h2>
+  <p class="lead">Programmed before it ships. Free standard US shipping. One-time purchase.</p>
+  <div class="ctas"><a class="btn b-accent" href="#products">Shop TapReview <span class="arr" aria-hidden="true">→</span></a><a class="btn b-line" href="#calculator">Try the calculator</a></div>
+ </div>
+</section>
+</main>
+
+<footer class="ft" id="contact">
+ <div class="wrap">
+  <div class="ft-g">
+   <div><a class="brand" href="home.html" style="margin-bottom:14px"><i aria-hidden="true"></i>TapReview</a>
+    <p class="note" style="max-width:34ch;margin-top:12px">NFC review cards, stands and plates. Richmond, California.</p>
+    <p style="margin-top:14px"><a class="tlink" href="mailto:tapreviewbusinesshq@gmail.com">tapreviewbusinesshq@gmail.com</a></p></div>
+   <div><h2>Products</h2><ul><li><a href="product.html?p=counter-stand">Counter Stand</a></li><li><a href="product.html?p=table-plate">Table Plate</a></li><li><a href="product.html?p=tap-card">Tap Card</a></li><li><a href="product.html?p=two-card-pack">Two-Card Pack</a></li><li><a href="product.html?p=counter-starter">Counter Starter</a></li><li><a href="product.html?p=three-pack">Multi-Location 3-Pack</a></li></ul></div>
+   <div><h2>Support</h2><ul><li><a href="https://nis1yv-dw.myshopify.com/pages/contact">Contact</a></li><li><a href="#faq">FAQ</a></li><li><a href="https://nis1yv-dw.myshopify.com/pages/30-day-limited-warranty">30-Day Limited Warranty</a></li><li><a href="https://nis1yv-dw.myshopify.com/pages/reviews">Reviews</a></li></ul></div>
+   <div><h2>Policies</h2><ul><li><a href="https://nis1yv-dw.myshopify.com/policies/shipping-policy">Shipping</a></li><li><a href="https://nis1yv-dw.myshopify.com/policies/refund-policy">Returns &amp; refunds</a></li><li><a href="https://nis1yv-dw.myshopify.com/policies/privacy-policy">Privacy</a></li><li><a href="https://nis1yv-dw.myshopify.com/policies/terms-of-service">Terms of service</a></li><li><a href="https://nis1yv-dw.myshopify.com/pages/acceptable-use-policy">Acceptable use</a></li></ul></div>
+  </div>
+  <div class="ft-b"><span>© 2026 TapReview</span><span>TapReview is not affiliated with, endorsed by, or sponsored by Google.</span></div>
+ </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart" role="dialog" aria-modal="true">
+ <div class="dr-h"><h2>Cart</h2><button class="ib" type="button" aria-label="Close cart"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <div class="dr-b"></div>
+ <div class="dr-f"><div class="row"><span>Subtotal</span><span class="price" data-sub>$0.00</span></div><p class="note" style="margin-bottom:12px">Free standard US shipping. Taxes at checkout.</p><button class="btn b-ink wide" type="button" data-checkout>Check out</button></div>
+</aside>
+
+<script src="js/products.js"></script>
+<script src="js/estimator-math.js"></script>
+<script src="js/site.js"></script>
+<script src="js/estimator-ui.js"></script>
+<script>document.querySelectorAll('[data-p]').forEach(function(el){el.textContent=TRP.money(TRP.P[el.dataset.p].cents)});</script>
+</body>
+</html>

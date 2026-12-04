@@ -5,7 +5,9 @@ Design work for the TapReview Shopify store (https://nis1yv-dw.myshopify.com), m
 
 | Path | What it is |
 |---|---|
-| `demo/` | **Current design (v2).** Clickable demo of the whole store: cinematic hero, lineup, how it works, benefits, review estimator, honest reviews panel, comparison, buying assurances, FAQ, product pages with the review-link form, cart. Open `demo/index.html`. |
+| `direction/` | **Current: direction board v1 (2026-12-04)** for owner review: 3 product-derived palettes, 3D card, tap demo, calculator, product page, mobile. See `direction/README.md` and `direction/ASSETS-NEEDED.md`. |
+| `DISCOVERY.md` | Phase 1 discovery and decisions. |
+| `demo/` | Earlier design (v2), superseded. **Contains policy conflicts (Express shipping, next-day dispatch); do not reuse its copy.** Clickable demo of the whole store: cinematic hero, lineup, how it works, benefits, review estimator, honest reviews panel, comparison, buying assurances, FAQ, product pages with the review-link form, cart. Open `demo/index.html`. |
 | `shopify/sections/tr-review-estimator.liquid` | The review estimator as a Horizon section. It is self-contained (scoped CSS and JS) and its illustrative defaults are editable in the theme editor. |
 | `QA/ISSUE-REGISTER.md` | Audit findings, QA results and issue register (PASS/FAIL/OPEN), with what was and wasn't tested. |
 | `QA/scripts/` | The Playwright test suites used (`func.js`, `qa.js`, `calc.js`, `liq.js`) and the section generator. |

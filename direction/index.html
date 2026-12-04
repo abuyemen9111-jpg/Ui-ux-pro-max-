@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="porcelain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TapReview: direction board for owner review</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/tr.css">
+<style>
+body{background:#F4F3EF}
+.bh{padding:56px 0 32px}
+.bh h1{font-size:clamp(36px,5vw,60px);margin:10px 0 16px}
+.pals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pal{border:1px solid var(--line);border-radius:var(--r-l);background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.pal .sw{height:150px;position:relative;display:flex;align-items:flex-end;padding:16px;gap:8px}
+.pal .sw i{display:block;width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.pal .sw .r{position:absolute;left:16px;right:16px;top:16px;height:4px;border-radius:2px;background:var(--spectrum)}
+.pal .b{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pal .b p{font-size:14.5px;color:var(--soft)}
+.pal .btn{margin-top:auto;min-height:44px}
+.pal[aria-current=true]{outline:2px solid #0E0F13;outline-offset:3px}
+.frames{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:24px;align-items:start}
+.fr{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.fr-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px}
+.fr-h a{font-weight:600;padding:6px 0;display:inline-block}
+.desk{position:relative;height:620px;overflow:hidden}
+.desk iframe{position:absolute;left:0;top:0;width:1440px;height:calc(620px / var(--k));border:0;transform:scale(var(--k));transform-origin:0 0}
+.mob iframe{display:block;width:390px;height:780px;border:0}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 24px}
+.jump a{font-size:14px;padding:9px 14px;border:1px solid var(--line);border-radius:99px;background:#fff;text-decoration:none}
+.jump a:hover{border-color:#0E0F13}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.notes ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--soft)}
+.notes li{margin:6px 0}
+.notes li b{color:var(--ink)}
+@media(max-width:1100px){.frames{grid-template-columns:1fr}.mobwrap{display:flex;gap:16px;overflow-x:auto}}
+@media(max-width:860px){.pals,.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <header class="bh">
+  <p class="eyebrow mono">TapReview · Direction board · v1 · 2026-12-04</p>
+  <h1>Three palettes built from the product itself.</h1>
+  <p class="lead">Choose a palette and every preview below changes with it. The pages are clickable: the calculator works, the 3D card responds to the pointer, and the tap demo plays as you scroll. Nothing here is on your store.</p>
+  <p class="note" style="margin-top:12px">Orange <span class="flag">dashed tags</span> mark board notes and missing assets. They never ship.</p>
+ </header>
+
+ <section aria-labelledby="h-p">
+  <h2 id="h-p" class="sr">Palette explorations</h2>
+  <div class="pals">
+   <article class="pal" data-pal="obsidian">
+    <div class="sw" style="background:radial-gradient(70% 90% at 70% 30%,#20242D,#07080B)"><span class="r"></span><i style="background:#07080B"></i><i style="background:#F4F3EF"></i><i style="background:#F6BA2A"></i><i style="background:#FFFFFF"></i></div>
+    <div class="b"><h3>A · Obsidian</h3><p>Near-black stage, so the white card and its colours glow like a studio shot. Star gold (from the card’s five stars) for actions. Porcelain bands for reading.</p><p class="note">Feel: luxury hardware, cinematic.</p><button class="btn b-ink" type="button">Use Obsidian</button></div>
+   </article>
+   <article class="pal" data-pal="cobalt">
+    <div class="sw" style="background:radial-gradient(70% 90% at 70% 30%,#1D4BAF,#06163F)"><span class="r"></span><i style="background:#06163F"></i><i style="background:#1266EA"></i><i style="background:#F6BA2A"></i><i style="background:#F3F6FC"></i></div>
+    <div class="b"><h3>B · Cobalt</h3><p>Deep cobalt from the Table Plate’s band, with star gold. The most vibrant option, and the closest to the product’s own colours.</p><p class="note">Feel: bold, confident tech. Risk: it reads as Google-blue at a glance.</p><button class="btn b-ink" type="button">Use Cobalt</button></div>
+   </article>
+   <article class="pal" data-pal="porcelain">
+    <div class="sw" style="background:radial-gradient(70% 90% at 70% 30%,#FFFFFF,#E6E4DE)"><span class="r"></span><i style="background:#0E0F13"></i><i style="background:#EEEDE8"></i><i style="background:#8A5A00"></i><i style="background:#F6BA2A"></i></div>
+    <div class="b"><h3>C · Porcelain</h3><p>Daylight luxury: white-acrylic surfaces, graphite type, a deep-gold accent. Calm and precise, like a lab or gallery.</p><p class="note">Feel: scientific, minimal. Less drama in the hero.</p><button class="btn b-ink" type="button">Use Porcelain</button></div>
+   </article>
+  </div>
+  <p class="note" style="margin-top:14px">All three share the <b>spectrum rule</b> (blue · green · gold · red), the stripe printed on the Counter Stand’s base. It appears as a thin line only, never as a background, so the site echoes the product without taking on Google’s branding. Type: Geist and Geist Mono (open licence, self-hosted in the theme).</p>
+ </section>
+
+ <section aria-labelledby="h-v" style="margin-top:48px">
+  <h2 id="h-v" style="font-size:28px">Review list</h2>
+  <nav class="jump" aria-label="Jump to a section">
+   <a href="home.html" target="_blank" rel="noopener">Homepage hero ↗</a>
+   <a href="home.html" target="_blank" rel="noopener">3D card (move your pointer over the hero) ↗</a>
+   <a href="home.html#how" target="_blank" rel="noopener">NFC tap demonstration ↗</a>
+   <a href="home.html#products" target="_blank" rel="noopener">Product showcase ↗</a>
+   <a href="home.html#calculator" target="_blank" rel="noopener">Calculator ↗</a>
+   <a href="product.html?p=counter-stand" target="_blank" rel="noopener">Product page: Counter Stand ↗</a>
+   <a href="product.html?p=tap-card" target="_blank" rel="noopener">Product page: Tap Card with 3D view ↗</a>
+   <a href="product.html?p=three-pack" target="_blank" rel="noopener">Product page: 3-Pack ↗</a>
+  </nav>
+  <div class="frames">
+   <div style="display:grid;gap:24px">
+    <div class="fr"><div class="fr-h"><span>Desktop homepage · 1440px (scaled)</span><a href="home.html" target="_blank" rel="noopener">Open full size ↗</a></div><div class="desk"><iframe src="home.html" title="Desktop homepage preview" loading="lazy"></iframe></div></div>
+    <div class="fr"><div class="fr-h"><span>Desktop product page · 1440px (scaled)</span><a href="product.html?p=tap-card" target="_blank" rel="noopener">Open full size ↗</a></div><div class="desk"><iframe src="product.html?p=tap-card" title="Desktop product page preview" loading="lazy"></iframe></div></div>
+   </div>
+   <div class="mobwrap" style="display:grid;gap:24px">
+    <div class="fr mob"><div class="fr-h"><span>Mobile homepage · 390px</span></div><iframe src="home.html" title="Mobile homepage preview" loading="lazy"></iframe></div>
+    <div class="fr mob"><div class="fr-h"><span>Mobile product page · 390px</span></div><iframe src="product.html?p=counter-stand" title="Mobile product page preview" loading="lazy"></iframe></div>
+   </div>
+  </div>
+ </section>
+
+ <section aria-labelledby="h-n" style="margin:56px 0 80px">
+  <h2 id="h-n" style="font-size:28px;margin-bottom:16px">What’s real, what’s illustrative, what’s missing</h2>
+  <div class="notes">
+   <div class="box" style="background:#fff"><h3 style="margin-bottom:8px">Real (from the store)</h3><ul>
+    <li><b>Prices</b>: live <code>products.json</code>, 2026-12-04. Bundle comparisons are checked against it by a test.</li>
+    <li><b>Product images</b>: the store’s six supplier renders. Nothing redrawn.</li>
+    <li><b>3D card face</b>: the Tap Card render, straightened geometrically. Proportions measured from the render (1.49 : 1).</li>
+    <li><b>Every policy statement</b>: quoted or closely paraphrased from Shipping, Refund and Terms. The warranty is linked, not paraphrased.</li>
+    <li><b>The one review</b>: verbatim from Judge.me, without a “verified” label.</li></ul></div>
+   <div class="box" style="background:#fff"><h3 style="margin-bottom:8px">Illustrative or missing</h3><ul>
+    <li><b>Tap demo phone screens</b>: simplified illustration, labelled. No Google interface is imitated.</li>
+    <li><b>Plate on a restaurant table</b>: a render, labelled. The café scenes from the old site are excluded because their stand differs from the product.</li>
+    <li><b>Calculator examples</b> (1,000 customers, 50% offered, 5/20 · 10/30 · 20/40): <b>need your approval</b>.</li>
+    <li><b>Dimensions, real photos, flat print artwork, QR behaviour, logo</b>: see <a class="tlink" href="https://github.com/abuyemen9111-jpg/Ui-ux-pro-max-/blob/claude/tapreview-shopify-redesign-luubfc/direction/ASSETS-NEEDED.md">ASSETS-NEEDED.md</a>.</li>
+    <li><b>QR codes</b>: shown in the product images (they are on the artwork), but no claim about what they do.</li></ul></div>
+  </div>
+ </section>
+</main>
+<script>
+(function(){
+ var pals=[].slice.call(document.querySelectorAll('[data-pal]')), frames=[].slice.call(document.querySelectorAll('iframe'));
+ function use(p){try{localStorage.setItem('tr-palette',p)}catch(e){}
+  pals.forEach(function(el){var on=el.dataset.pal===p;el.setAttribute('aria-current',on);el.querySelector('button').textContent=on?'In use':'Use '+el.querySelector('h3').textContent.slice(4)});
+  frames.forEach(function(f){try{f.contentWindow.postMessage({palette:p},location.origin)}catch(e){}})}
+ pals.forEach(function(el){el.querySelector('button').addEventListener('click',function(){use(el.dataset.pal)})});
+ frames.forEach(function(f){f.addEventListener('load',function(){var p;try{p=localStorage.getItem('tr-palette')}catch(e){}f.contentWindow.postMessage({palette:p||'obsidian'},location.origin)})});
+ var p0;try{p0=localStorage.getItem('tr-palette')}catch(e){} use(p0||'obsidian');
+ function scale(){document.querySelectorAll('.desk').forEach(function(d){d.style.setProperty('--k',d.clientWidth/1440)})}
+ addEventListener('resize',scale);scale();
+})();
+</script>
+</body>
+</html>

@@ -72,8 +72,8 @@ const ok = (id, cond, info = '') => { out.push(`${cond ? 'PASS' : 'FAIL'} ${id}$
   ok('L04 no BrightLocal stats', !(await p.content()).includes('BrightLocal'));
   ok('L05 no “verified” label on the review', !/verified/i.test(await txt('#reviews .quote figcaption')));
   ok('L06 no QR claim', !/no qr|scan/i.test(await p.locator('main').innerText()));
-  await p.click('#lineup-core .tile:nth-child(1) [data-add]'); await p.waitForURL(/product\.html\?p=counter-stand/);
-  ok('L07 Choose → product page', p.url().includes('p=counter-stand'));
+  await p.click('#lineup-core .tile:nth-child(1) [data-add]'); await p.waitForURL(/product\.html#counter-stand/);
+  ok('L07 Choose → product page', p.url().includes('#counter-stand'));
 
   // PDP: link fields → cart properties, soft validation, cart controls
   ok('P01 price from data', await txt('.buy .price') === '$42.99');

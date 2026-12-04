@@ -71,23 +71,23 @@ body{background:#F4F3EF}
  <section aria-labelledby="h-v" style="margin-top:48px">
   <h2 id="h-v" style="font-size:28px">Review list</h2>
   <nav class="jump" aria-label="Jump to a section">
-   <a href="home.html" target="_blank" rel="noopener">Homepage hero ↗</a>
-   <a href="home.html" target="_blank" rel="noopener">3D card (move your pointer over the hero) ↗</a>
-   <a href="home.html#how" target="_blank" rel="noopener">NFC tap demonstration ↗</a>
-   <a href="home.html#products" target="_blank" rel="noopener">Product showcase ↗</a>
-   <a href="home.html#calculator" target="_blank" rel="noopener">Calculator ↗</a>
-   <a href="product.html?p=counter-stand" target="_blank" rel="noopener">Product page: Counter Stand ↗</a>
-   <a href="product.html?p=tap-card" target="_blank" rel="noopener">Product page: Tap Card with 3D view ↗</a>
-   <a href="product.html?p=three-pack" target="_blank" rel="noopener">Product page: 3-Pack ↗</a>
+   <a href="home.html">Homepage hero</a>
+   <a href="home.html">3D card (move your pointer over the hero)</a>
+   <a href="home.html#how">NFC tap demonstration</a>
+   <a href="home.html#products">Product showcase</a>
+   <a href="home.html#calculator">Calculator</a>
+   <a href="product.html#counter-stand">Product page: Counter Stand</a>
+   <a href="product.html#tap-card">Product page: Tap Card with 3D view</a>
+   <a href="product.html#three-pack">Product page: 3-Pack</a>
   </nav>
   <div class="frames">
    <div style="display:grid;gap:24px">
-    <div class="fr"><div class="fr-h"><span>Desktop homepage · 1440px (scaled)</span><a href="home.html" target="_blank" rel="noopener">Open full size ↗</a></div><div class="desk"><iframe src="home.html" title="Desktop homepage preview" loading="lazy"></iframe></div></div>
-    <div class="fr"><div class="fr-h"><span>Desktop product page · 1440px (scaled)</span><a href="product.html?p=tap-card" target="_blank" rel="noopener">Open full size ↗</a></div><div class="desk"><iframe src="product.html?p=tap-card" title="Desktop product page preview" loading="lazy"></iframe></div></div>
+    <div class="fr"><div class="fr-h"><span>Desktop homepage · 1440px (scaled)</span><a href="home.html">Open full size</a></div><div class="desk"><iframe src="home.html" title="Desktop homepage preview" loading="lazy"></iframe></div></div>
+    <div class="fr"><div class="fr-h"><span>Desktop product page · 1440px (scaled)</span><a href="product.html#tap-card">Open full size</a></div><div class="desk"><iframe src="product.html#tap-card" title="Desktop product page preview" loading="lazy"></iframe></div></div>
    </div>
    <div class="mobwrap" style="display:grid;gap:24px">
     <div class="fr mob"><div class="fr-h"><span>Mobile homepage · 390px</span></div><iframe src="home.html" title="Mobile homepage preview" loading="lazy"></iframe></div>
-    <div class="fr mob"><div class="fr-h"><span>Mobile product page · 390px</span></div><iframe src="product.html?p=counter-stand" title="Mobile product page preview" loading="lazy"></iframe></div>
+    <div class="fr mob"><div class="fr-h"><span>Mobile product page · 390px</span></div><iframe src="product.html#counter-stand" title="Mobile product page preview" loading="lazy"></iframe></div>
    </div>
   </div>
  </section>
@@ -115,9 +115,9 @@ body{background:#F4F3EF}
  var pals=[].slice.call(document.querySelectorAll('[data-pal]')), frames=[].slice.call(document.querySelectorAll('iframe'));
  function use(p){try{localStorage.setItem('tr-palette',p)}catch(e){}
   pals.forEach(function(el){var on=el.dataset.pal===p;el.setAttribute('aria-current',on);el.querySelector('button').textContent=on?'In use':'Use '+el.querySelector('h3').textContent.slice(4)});
-  frames.forEach(function(f){try{f.contentWindow.postMessage({palette:p},location.origin)}catch(e){}})}
+  frames.forEach(function(f){try{f.contentWindow.postMessage({palette:p},'*')}catch(e){}})}
  pals.forEach(function(el){el.querySelector('button').addEventListener('click',function(){use(el.dataset.pal)})});
- frames.forEach(function(f){f.addEventListener('load',function(){var p;try{p=localStorage.getItem('tr-palette')}catch(e){}f.contentWindow.postMessage({palette:p||'obsidian'},location.origin)})});
+ frames.forEach(function(f){f.addEventListener('load',function(){var p;try{p=localStorage.getItem('tr-palette')}catch(e){}f.contentWindow.postMessage({palette:p||'obsidian'},'*')})});
  var p0;try{p0=localStorage.getItem('tr-palette')}catch(e){} use(p0||'obsidian');
  function scale(){document.querySelectorAll('.desk').forEach(function(d){d.style.setProperty('--k',d.clientWidth/1440)})}
  addEventListener('resize',scale);scale();

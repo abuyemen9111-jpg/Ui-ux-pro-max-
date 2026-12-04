@@ -11,7 +11,7 @@
   function setPalette(p) { if (PALS.indexOf(p) > -1) document.documentElement.dataset.palette = p; }
   var qp = new URLSearchParams(location.search).get('palette');
   try { setPalette(qp || localStorage.getItem('tr-palette') || 'obsidian'); } catch (e) { setPalette(qp || 'obsidian'); }
-  addEventListener('message', function (e) { if (e.origin === location.origin && e.data && e.data.palette) setPalette(e.data.palette); });
+  addEventListener('message', function (e) { if (e.source === window.parent && e.data && typeof e.data.palette === 'string') setPalette(e.data.palette); });
   addEventListener('storage', function (e) { if (e.key === 'tr-palette') setPalette(e.newValue); });
 
   /* Header: stage-coloured over the dark hero, solid once scrolled past it. */
@@ -86,7 +86,7 @@
 
   /* Lineup tiles (home). In Liquid these render server-side from live product data. */
   function tile(key, big) {
-    var p = TRP.P[key], cmp = TRP.compare(key), url = 'product.html?p=' + key + location.search.replace(/^\?/, '&').replace(/&p=[^&]*/, '');
+    var p = TRP.P[key], cmp = TRP.compare(key), url = 'product.html#' + key;
     var sep = cmp ? '<p class="sep">Bought separately: ' + TRP.money(cmp.separately) + '. This pack: <b>' + TRP.money(cmp.bundle) +
       '</b>, ' + TRP.money(cmp.diff) + ' less.</p>' : '';
     var inc = p.kind === 'bundle' ? '<ul class="inc">' + p.includes.slice(0, p.parts.length).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '';
@@ -144,7 +144,7 @@
       if (t.dataset.rm) { c.splice(+t.dataset.rm, 1); save(c); $('.dr-h button', drawer).focus(); }
     });
     $('[data-checkout]', drawer).addEventListener('click', function () {
-      alert('Prototype: checkout is Shopify’s own and is not part of this board. In the theme this button goes to /checkout.');
+      var n = $('[data-co-note]', drawer); n.hidden = false; n.focus();
     });
   }
   render();

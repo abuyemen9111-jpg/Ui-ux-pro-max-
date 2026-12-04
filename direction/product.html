@@ -112,21 +112,22 @@
 <div class="sticky-atc" aria-label="Quick add to cart"><div class="t"><b data-t="title"></b><span data-t="price"></span></div><button class="btn b-ink" type="button" id="atc2">Add to cart</button></div>
 
 <footer class="ft">
- <div class="wrap"><div class="ft-b" style="margin-top:0;border-top:0;padding-top:0"><span>© 2026 TapReview · <a class="tlink" href="mailto:tapreviewbusinesshq@gmail.com">tapreviewbusinesshq@gmail.com</a></span><span>TapReview is not affiliated with, endorsed by, or sponsored by Google.</span></div></div>
+ <div class="wrap"><div class="ft-b" style="margin-top:0;border-top:0;padding-top:0"><span><a class="tlink" href="index.html">← Direction board</a> · © 2026 TapReview · <a class="tlink" href="mailto:tapreviewbusinesshq@gmail.com">tapreviewbusinesshq@gmail.com</a></span><span>TapReview is not affiliated with, endorsed by, or sponsored by Google.</span></div></div>
 </footer>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Cart" role="dialog" aria-modal="true">
  <div class="dr-h"><h2>Cart</h2><button class="ib" type="button" aria-label="Close cart"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
  <div class="dr-b"></div>
- <div class="dr-f"><div class="row"><span>Subtotal</span><span class="price" data-sub>$0.00</span></div><p class="note" style="margin-bottom:12px">Free standard US shipping. Taxes at checkout.</p><button class="btn b-ink wide" type="button" data-checkout>Check out</button></div>
+ <div class="dr-f"><div class="row"><span>Subtotal</span><span class="price" data-sub>$0.00</span></div><p class="note" style="margin-bottom:12px">Free standard US shipping. Taxes at checkout.</p><button class="btn b-ink wide" type="button" data-checkout>Check out</button><p class="note" data-co-note tabindex="-1" hidden style="margin-top:10px"><span class="flag">Board</span> Checkout is Shopify’s own and isn’t part of this prototype. In the theme this button goes to /checkout.</p></div>
 </aside>
 
 <script src="js/products.js"></script>
 <script>
 /* Fill the page from the product record (in Liquid: product.title, product.price etc.). */
 (function(){
- var key=new URLSearchParams(location.search).get('p'); if(!TRP.P[key]) key='counter-stand';
+ var key=location.hash.slice(1)||new URLSearchParams(location.search).get('p'); if(!TRP.P[key]) key='counter-stand';
+ addEventListener('hashchange',function(){if(TRP.P[location.hash.slice(1)])location.reload()});
  var p=TRP.P[key], cmp=TRP.compare(key), q=function(s){return document.querySelectorAll(s)};
  document.title=p.title+' · TapReview (direction board)';
  var set=function(k,v){q('[data-t="'+k+'"]').forEach(function(el){el.textContent=v})};
@@ -170,7 +171,7 @@
 <script>
 document.getElementById('related').innerHTML='';
 (function(){var r=document.getElementById('related');window.TR_REL.forEach(function(k){var p=TRP.P[k];
- r.insertAdjacentHTML('beforeend','<article class="tile"><div class="tile-img"><img src="img/'+p.img+'-640.webp" width="640" height="640" loading="lazy" decoding="async" alt="'+p.full+', supplier product image"></div><div class="tile-b"><h3><a href="product.html?p='+k+'">'+p.title+'</a></h3><p class="for">'+p.for+'</p><div class="row"><span class="price">'+TRP.money(p.cents)+'</span></div></div></article>')})})();
+ r.insertAdjacentHTML('beforeend','<article class="tile"><div class="tile-img"><img src="img/'+p.img+'-640.webp" width="640" height="640" loading="lazy" decoding="async" alt="'+p.full+', supplier product image"></div><div class="tile-b"><h3><a href="product.html#'+k+'">'+p.title+'</a></h3><p class="for">'+p.for+'</p><div class="row"><span class="price">'+TRP.money(p.cents)+'</span></div></div></article>')})})();
 </script>
 </body>
 </html>
